@@ -1,0 +1,22 @@
+{
+  "1": {
+    "unique": 953,
+    "occurrences": 31831,
+    "differences": 0,
+    "identical_files": true
+  },
+  "2": {
+    "unique": 15915,
+    "occurrences": 135356,
+    "differences": 0,
+    "identical_files": true
+  },
+  "3": {
+    "unique": 127462,
+    "occurrences": 472067,
+    "differences": 0,
+    "identical_files": true
+  },
+  "mapper_failure": "Exactly matches the normal MapReduce result for all three stack sizes",
+  "optimized": "Exactly matches the normal MapReduce result for all three stack sizes"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "key": "php/it_vacancies_2024.csv",
+    "bytes": 847619384
+  },
+  {
+    "key": "php/php_vacancies.csv",
+    "bytes": 1031272
+  },
+  {
+    "key": "php/results/duckdb/skills_1.csv",
+    "bytes": 21697
+  },
+  {
+    "key": "php/results/duckdb/skills_2.csv",
+    "bytes": 483168
+  },
+  {
+    "key": "php/results/duckdb/skills_3.csv",
+    "bytes": 4905032
+  },
+  {
+    "key": "php/results/mapreduce/skills_1.csv",
+    "bytes": 21697
+  },
+  {
+    "key": "php/results/mapreduce/skills_2.csv",
+    "bytes": 483168
+  },
+  {
+    "key": "php/results/mapreduce/skills_3.csv",
+    "bytes": 4905032
+  }
+]

@@ -1,0 +1,32 @@
+name: vkedu
+services:
+  init:
+    image: alpine:3.21
+    user: "0:0"
+    volumes:
+      - data:/data
+    command: ["sh", "-c", "mkdir -p /data/disk1 /data/disk2 /data/disk3 /data/disk4 && chown -R 10001:10001 /data && chmod 750 /data/disk1 /data/disk2 /data/disk3 /data/disk4"]
+  rustfs:
+    image: rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    user: "10001:10001"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
+    environment:
+      RUSTFS_VOLUMES: "/data/disk{1...4}"
+      RUSTFS_STORAGE_CLASS_STANDARD: "EC:2"
+      RUSTFS_UNSAFE_BYPASS_DISK_CHECK: "true"
+      RUSTFS_ADDRESS: "0.0.0.0:9000"
+      RUSTFS_CONSOLE_ADDRESS: "0.0.0.0:9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: "${RUSTFS_ACCESS_KEY}"
+      RUSTFS_SECRET_KEY: "${RUSTFS_SECRET_KEY}"
+    volumes:
+      - data:/data
+    mem_limit: 3g
+volumes:
+  data:
+    name: vkedu-data

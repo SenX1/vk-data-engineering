@@ -1,0 +1,10 @@
+.env
+.deps/
+.venv/
+__pycache__/
+*.pyc
+*.duckdb
+*.duckdb.wal
+*.tmp/
+input/
+data/

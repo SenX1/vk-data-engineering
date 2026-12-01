@@ -1,0 +1,9 @@
+{
+  "all_rows": 229388,
+  "php_rows": 5381,
+  "raw_bytes": 847619384,
+  "segment_bytes": 1031272,
+  "segment_sha256": "f9d138f0d5f48d9b1d8ca8bd55cdb66ba72cda38e61608a57ed4b401c5216152",
+  "raw_uri": "s3://hh-lake/php/it_vacancies_2024.csv",
+  "segment_uri": "s3://hh-lake/php/php_vacancies.csv"
+}

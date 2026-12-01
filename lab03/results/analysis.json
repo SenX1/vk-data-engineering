@@ -1,0 +1,880 @@
+{
+  "php_rows": 5381,
+  "with_skills": 4379,
+  "salary_rows": 2529,
+  "overall_median": 150000.0,
+  "salary_audit": {
+    "not_rubles": 2318,
+    "one_bound": 1226,
+    "both_bounds": 1303,
+    "not_net": 534
+  },
+  "salary_min_support": 30,
+  "effects": {
+    "2": {
+      "positive": [
+        {
+          "skills": [
+            "rabbitmq",
+            "sql"
+          ],
+          "all_vacancies": 93,
+          "salary_vacancies": 41,
+          "median": 262500.0,
+          "base_skills": [
+            "sql"
+          ],
+          "base_all_vacancies": 861,
+          "base_salary_vacancies": 427,
+          "base_median": 135000.0,
+          "delta_rub": 127500.0,
+          "delta_percent": 94.44
+        },
+        {
+          "skills": [
+            "rabbitmq",
+            "ооп"
+          ],
+          "all_vacancies": 75,
+          "salary_vacancies": 40,
+          "median": 250000.0,
+          "base_skills": [
+            "ооп"
+          ],
+          "base_all_vacancies": 813,
+          "base_salary_vacancies": 436,
+          "base_median": 132500.0,
+          "delta_rub": 117500.0,
+          "delta_percent": 88.68
+        },
+        {
+          "skills": [
+            "api",
+            "php7"
+          ],
+          "all_vacancies": 64,
+          "salary_vacancies": 46,
+          "median": 256250.0,
+          "base_skills": [
+            "api"
+          ],
+          "base_all_vacancies": 517,
+          "base_salary_vacancies": 303,
+          "base_median": 150000.0,
+          "delta_rub": 106250.0,
+          "delta_percent": 70.83
+        },
+        {
+          "skills": [
+            "linux",
+            "rabbitmq"
+          ],
+          "all_vacancies": 80,
+          "salary_vacancies": 50,
+          "median": 250000.0,
+          "base_skills": [
+            "linux"
+          ],
+          "base_all_vacancies": 620,
+          "base_salary_vacancies": 337,
+          "base_median": 160000.0,
+          "delta_rub": 90000.0,
+          "delta_percent": 56.25
+        },
+        {
+          "skills": [
+            "php7",
+            "postgresql"
+          ],
+          "all_vacancies": 96,
+          "salary_vacancies": 65,
+          "median": 262500.0,
+          "base_skills": [
+            "postgresql"
+          ],
+          "base_all_vacancies": 1030,
+          "base_salary_vacancies": 497,
+          "base_median": 175000.0,
+          "delta_rub": 87500.0,
+          "delta_percent": 50.0
+        }
+      ],
+      "negative": [
+        {
+          "skills": [
+            "joomla cms",
+            "php"
+          ],
+          "all_vacancies": 39,
+          "salary_vacancies": 30,
+          "median": 67500.0,
+          "base_skills": [
+            "php"
+          ],
+          "base_all_vacancies": 4033,
+          "base_salary_vacancies": 1999,
+          "base_median": 145000.0,
+          "delta_rub": -77500.0,
+          "delta_percent": -53.45
+        },
+        {
+          "skills": [
+            "docker",
+            "rest api"
+          ],
+          "all_vacancies": 71,
+          "salary_vacancies": 42,
+          "median": 115000.0,
+          "base_skills": [
+            "docker"
+          ],
+          "base_all_vacancies": 964,
+          "base_salary_vacancies": 497,
+          "base_median": 180000.0,
+          "delta_rub": -65000.0,
+          "delta_percent": -36.11
+        },
+        {
+          "skills": [
+            "cms wordpress",
+            "mysql"
+          ],
+          "all_vacancies": 89,
+          "salary_vacancies": 60,
+          "median": 90000.0,
+          "base_skills": [
+            "mysql"
+          ],
+          "base_all_vacancies": 2263,
+          "base_salary_vacancies": 1243,
+          "base_median": 150000.0,
+          "delta_rub": -60000.0,
+          "delta_percent": -40.0
+        },
+        {
+          "skills": [
+            "docker",
+            "vue.js"
+          ],
+          "all_vacancies": 60,
+          "salary_vacancies": 30,
+          "median": 120000.0,
+          "base_skills": [
+            "docker"
+          ],
+          "base_all_vacancies": 964,
+          "base_salary_vacancies": 497,
+          "base_median": 180000.0,
+          "delta_rub": -60000.0,
+          "delta_percent": -33.33
+        },
+        {
+          "skills": [
+            "cms wordpress",
+            "php"
+          ],
+          "all_vacancies": 181,
+          "salary_vacancies": 115,
+          "median": 90000.0,
+          "base_skills": [
+            "php"
+          ],
+          "base_all_vacancies": 4033,
+          "base_salary_vacancies": 1999,
+          "base_median": 145000.0,
+          "delta_rub": -55000.0,
+          "delta_percent": -37.93
+        }
+      ],
+      "eligible_combinations": 387
+    },
+    "3": {
+      "positive": [
+        {
+          "skills": [
+            "mysql",
+            "php7",
+            "rabbitmq"
+          ],
+          "all_vacancies": 49,
+          "salary_vacancies": 41,
+          "median": 350000.0,
+          "base_skills": [
+            "mysql",
+            "rabbitmq"
+          ],
+          "base_all_vacancies": 309,
+          "base_salary_vacancies": 155,
+          "base_median": 200000.0,
+          "delta_rub": 150000.0,
+          "delta_percent": 75.0
+        },
+        {
+          "skills": [
+            "php",
+            "rabbitmq",
+            "sql"
+          ],
+          "all_vacancies": 91,
+          "salary_vacancies": 41,
+          "median": 262500.0,
+          "base_skills": [
+            "php",
+            "sql"
+          ],
+          "base_all_vacancies": 800,
+          "base_salary_vacancies": 392,
+          "base_median": 137500.0,
+          "delta_rub": 125000.0,
+          "delta_percent": 90.91
+        },
+        {
+          "skills": [
+            "php",
+            "rabbitmq",
+            "ооп"
+          ],
+          "all_vacancies": 72,
+          "salary_vacancies": 40,
+          "median": 250000.0,
+          "base_skills": [
+            "php",
+            "ооп"
+          ],
+          "base_all_vacancies": 754,
+          "base_salary_vacancies": 410,
+          "base_median": 132500.0,
+          "delta_rub": 117500.0,
+          "delta_percent": 88.68
+        },
+        {
+          "skills": [
+            "api",
+            "mysql",
+            "php7"
+          ],
+          "all_vacancies": 45,
+          "salary_vacancies": 38,
+          "median": 262500.0,
+          "base_skills": [
+            "api",
+            "mysql"
+          ],
+          "base_all_vacancies": 327,
+          "base_salary_vacancies": 211,
+          "base_median": 147500.0,
+          "delta_rub": 115000.0,
+          "delta_percent": 77.97
+        },
+        {
+          "skills": [
+            "api",
+            "mysql",
+            "rabbitmq"
+          ],
+          "all_vacancies": 69,
+          "salary_vacancies": 35,
+          "median": 262500.0,
+          "base_skills": [
+            "api",
+            "mysql"
+          ],
+          "base_all_vacancies": 327,
+          "base_salary_vacancies": 211,
+          "base_median": 147500.0,
+          "delta_rub": 115000.0,
+          "delta_percent": 77.97
+        }
+      ],
+      "negative": [
+        {
+          "skills": [
+            "docker",
+            "php",
+            "rest api"
+          ],
+          "all_vacancies": 64,
+          "salary_vacancies": 37,
+          "median": 115000.0,
+          "base_skills": [
+            "docker",
+            "php"
+          ],
+          "base_all_vacancies": 907,
+          "base_salary_vacancies": 467,
+          "base_median": 180000.0,
+          "delta_rub": -65000.0,
+          "delta_percent": -36.11
+        },
+        {
+          "skills": [
+            "docker",
+            "php",
+            "vue.js"
+          ],
+          "all_vacancies": 59,
+          "salary_vacancies": 30,
+          "median": 120000.0,
+          "base_skills": [
+            "docker",
+            "php"
+          ],
+          "base_all_vacancies": 907,
+          "base_salary_vacancies": 467,
+          "base_median": 180000.0,
+          "delta_rub": -60000.0,
+          "delta_percent": -33.33
+        },
+        {
+          "skills": [
+            "cms wordpress",
+            "mysql",
+            "php"
+          ],
+          "all_vacancies": 87,
+          "salary_vacancies": 59,
+          "median": 90000.0,
+          "base_skills": [
+            "mysql",
+            "php"
+          ],
+          "base_all_vacancies": 2096,
+          "base_salary_vacancies": 1153,
+          "base_median": 145000.0,
+          "delta_rub": -55000.0,
+          "delta_percent": -37.93
+        },
+        {
+          "skills": [
+            "cms wordpress",
+            "git",
+            "php"
+          ],
+          "all_vacancies": 61,
+          "salary_vacancies": 39,
+          "median": 90000.0,
+          "base_skills": [
+            "git",
+            "php"
+          ],
+          "base_all_vacancies": 1686,
+          "base_salary_vacancies": 882,
+          "base_median": 140000.0,
+          "delta_rub": -50000.0,
+          "delta_percent": -35.71
+        },
+        {
+          "skills": [
+            "memcached",
+            "php",
+            "rabbitmq"
+          ],
+          "all_vacancies": 52,
+          "salary_vacancies": 36,
+          "median": 175000.0,
+          "base_skills": [
+            "php",
+            "rabbitmq"
+          ],
+          "base_all_vacancies": 549,
+          "base_salary_vacancies": 248,
+          "base_median": 225000.0,
+          "delta_rub": -50000.0,
+          "delta_percent": -22.22
+        }
+      ],
+      "eligible_combinations": 801
+    }
+  },
+  "regions": [
+    {
+      "region": "Москва",
+      "vacancies": 2127,
+      "salary_vacancies": 875,
+      "median": 175000.0,
+      "counts": {
+        "1": {
+          "unique": 629,
+          "occurrences": 12116
+        },
+        "2": {
+          "unique": 9618,
+          "occurrences": 51089
+        },
+        "3": {
+          "unique": 69620,
+          "occurrences": 178963
+        }
+      },
+      "top": {
+        "1": [
+          {
+            "skills": [
+              "php"
+            ],
+            "vacancies": 1548,
+            "share_percent": 72.78,
+            "salary_vacancies": 658
+          },
+          {
+            "skills": [
+              "mysql"
+            ],
+            "vacancies": 834,
+            "share_percent": 39.21,
+            "salary_vacancies": 394
+          },
+          {
+            "skills": [
+              "git"
+            ],
+            "vacancies": 671,
+            "share_percent": 31.55,
+            "salary_vacancies": 321
+          },
+          {
+            "skills": [
+              "laravel"
+            ],
+            "vacancies": 541,
+            "share_percent": 25.43,
+            "salary_vacancies": 243
+          },
+          {
+            "skills": [
+              "postgresql"
+            ],
+            "vacancies": 454,
+            "share_percent": 21.34,
+            "salary_vacancies": 205
+          }
+        ],
+        "2": [
+          {
+            "skills": [
+              "mysql",
+              "php"
+            ],
+            "vacancies": 749,
+            "share_percent": 35.21,
+            "salary_vacancies": 345
+          },
+          {
+            "skills": [
+              "git",
+              "php"
+            ],
+            "vacancies": 618,
+            "share_percent": 29.06,
+            "salary_vacancies": 290
+          },
+          {
+            "skills": [
+              "laravel",
+              "php"
+            ],
+            "vacancies": 498,
+            "share_percent": 23.41,
+            "salary_vacancies": 220
+          },
+          {
+            "skills": [
+              "php",
+              "postgresql"
+            ],
+            "vacancies": 431,
+            "share_percent": 20.26,
+            "salary_vacancies": 192
+          },
+          {
+            "skills": [
+              "git",
+              "mysql"
+            ],
+            "vacancies": 407,
+            "share_percent": 19.13,
+            "salary_vacancies": 186
+          }
+        ],
+        "3": [
+          {
+            "skills": [
+              "git",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 368,
+            "share_percent": 17.3,
+            "salary_vacancies": 161
+          },
+          {
+            "skills": [
+              "laravel",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 250,
+            "share_percent": 11.75,
+            "salary_vacancies": 113
+          },
+          {
+            "skills": [
+              "git",
+              "laravel",
+              "php"
+            ],
+            "vacancies": 217,
+            "share_percent": 10.2,
+            "salary_vacancies": 99
+          },
+          {
+            "skills": [
+              "javascript",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 202,
+            "share_percent": 9.5,
+            "salary_vacancies": 112
+          },
+          {
+            "skills": [
+              "docker",
+              "php",
+              "postgresql"
+            ],
+            "vacancies": 187,
+            "share_percent": 8.79,
+            "salary_vacancies": 96
+          }
+        ]
+      }
+    },
+    {
+      "region": "Санкт-Петербург",
+      "vacancies": 789,
+      "salary_vacancies": 397,
+      "median": 150000.0,
+      "counts": {
+        "1": {
+          "unique": 345,
+          "occurrences": 4688
+        },
+        "2": {
+          "unique": 4664,
+          "occurrences": 19998
+        },
+        "3": {
+          "unique": 28795,
+          "occurrences": 70382
+        }
+      },
+      "top": {
+        "1": [
+          {
+            "skills": [
+              "php"
+            ],
+            "vacancies": 602,
+            "share_percent": 76.3,
+            "salary_vacancies": 335
+          },
+          {
+            "skills": [
+              "mysql"
+            ],
+            "vacancies": 359,
+            "share_percent": 45.5,
+            "salary_vacancies": 210
+          },
+          {
+            "skills": [
+              "git"
+            ],
+            "vacancies": 263,
+            "share_percent": 33.33,
+            "salary_vacancies": 153
+          },
+          {
+            "skills": [
+              "laravel"
+            ],
+            "vacancies": 230,
+            "share_percent": 29.15,
+            "salary_vacancies": 138
+          },
+          {
+            "skills": [
+              "javascript"
+            ],
+            "vacancies": 177,
+            "share_percent": 22.43,
+            "salary_vacancies": 101
+          }
+        ],
+        "2": [
+          {
+            "skills": [
+              "mysql",
+              "php"
+            ],
+            "vacancies": 344,
+            "share_percent": 43.6,
+            "salary_vacancies": 203
+          },
+          {
+            "skills": [
+              "git",
+              "php"
+            ],
+            "vacancies": 249,
+            "share_percent": 31.56,
+            "salary_vacancies": 147
+          },
+          {
+            "skills": [
+              "laravel",
+              "php"
+            ],
+            "vacancies": 222,
+            "share_percent": 28.14,
+            "salary_vacancies": 133
+          },
+          {
+            "skills": [
+              "git",
+              "mysql"
+            ],
+            "vacancies": 174,
+            "share_percent": 22.05,
+            "salary_vacancies": 95
+          },
+          {
+            "skills": [
+              "php",
+              "symfony"
+            ],
+            "vacancies": 168,
+            "share_percent": 21.29,
+            "salary_vacancies": 87
+          }
+        ],
+        "3": [
+          {
+            "skills": [
+              "git",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 165,
+            "share_percent": 20.91,
+            "salary_vacancies": 91
+          },
+          {
+            "skills": [
+              "laravel",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 129,
+            "share_percent": 16.35,
+            "salary_vacancies": 77
+          },
+          {
+            "skills": [
+              "javascript",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 116,
+            "share_percent": 14.7,
+            "salary_vacancies": 70
+          },
+          {
+            "skills": [
+              "html",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 102,
+            "share_percent": 12.93,
+            "salary_vacancies": 71
+          },
+          {
+            "skills": [
+              "git",
+              "laravel",
+              "php"
+            ],
+            "vacancies": 94,
+            "share_percent": 11.91,
+            "salary_vacancies": 62
+          }
+        ]
+      }
+    },
+    {
+      "region": "Новосибирск",
+      "vacancies": 215,
+      "salary_vacancies": 109,
+      "median": 140000.0,
+      "counts": {
+        "1": {
+          "unique": 145,
+          "occurrences": 1199
+        },
+        "2": {
+          "unique": 1419,
+          "occurrences": 4702
+        },
+        "3": {
+          "unique": 6345,
+          "occurrences": 13436
+        }
+      },
+      "top": {
+        "1": [
+          {
+            "skills": [
+              "php"
+            ],
+            "vacancies": 159,
+            "share_percent": 73.95,
+            "salary_vacancies": 77
+          },
+          {
+            "skills": [
+              "git"
+            ],
+            "vacancies": 76,
+            "share_percent": 35.35,
+            "salary_vacancies": 38
+          },
+          {
+            "skills": [
+              "mysql"
+            ],
+            "vacancies": 71,
+            "share_percent": 33.02,
+            "salary_vacancies": 40
+          },
+          {
+            "skills": [
+              "laravel"
+            ],
+            "vacancies": 60,
+            "share_percent": 27.91,
+            "salary_vacancies": 20
+          },
+          {
+            "skills": [
+              "symfony"
+            ],
+            "vacancies": 51,
+            "share_percent": 23.72,
+            "salary_vacancies": 17
+          }
+        ],
+        "2": [
+          {
+            "skills": [
+              "git",
+              "php"
+            ],
+            "vacancies": 72,
+            "share_percent": 33.49,
+            "salary_vacancies": 37
+          },
+          {
+            "skills": [
+              "mysql",
+              "php"
+            ],
+            "vacancies": 67,
+            "share_percent": 31.16,
+            "salary_vacancies": 38
+          },
+          {
+            "skills": [
+              "laravel",
+              "php"
+            ],
+            "vacancies": 57,
+            "share_percent": 26.51,
+            "salary_vacancies": 19
+          },
+          {
+            "skills": [
+              "php",
+              "symfony"
+            ],
+            "vacancies": 49,
+            "share_percent": 22.79,
+            "salary_vacancies": 16
+          },
+          {
+            "skills": [
+              "docker",
+              "php"
+            ],
+            "vacancies": 47,
+            "share_percent": 21.86,
+            "salary_vacancies": 20
+          }
+        ],
+        "3": [
+          {
+            "skills": [
+              "git",
+              "laravel",
+              "php"
+            ],
+            "vacancies": 31,
+            "share_percent": 14.42,
+            "salary_vacancies": 10
+          },
+          {
+            "skills": [
+              "git",
+              "mysql",
+              "php"
+            ],
+            "vacancies": 31,
+            "share_percent": 14.42,
+            "salary_vacancies": 20
+          },
+          {
+            "skills": [
+              "docker",
+              "laravel",
+              "php"
+            ],
+            "vacancies": 29,
+            "share_percent": 13.49,
+            "salary_vacancies": 8
+          },
+          {
+            "skills": [
+              "git",
+              "php",
+              "symfony"
+            ],
+            "vacancies": 29,
+            "share_percent": 13.49,
+            "salary_vacancies": 11
+          },
+          {
+            "skills": [
+              "docker",
+              "git",
+              "php"
+            ],
+            "vacancies": 27,
+            "share_percent": 12.56,
+            "salary_vacancies": 11
+          }
+        ]
+      }
+    }
+  ]
+}

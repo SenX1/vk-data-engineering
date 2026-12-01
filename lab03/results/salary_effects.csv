@@ -1,0 +1,21 @@
+﻿stack_size,direction,skills,salary_vacancies,median,base_skills,base_median,delta_rub,delta_percent
+2,positive,rabbitmq + sql,41,262500.0,sql,135000.0,127500.0,94.44
+2,positive,rabbitmq + ооп,40,250000.0,ооп,132500.0,117500.0,88.68
+2,positive,api + php7,46,256250.0,api,150000.0,106250.0,70.83
+2,positive,linux + rabbitmq,50,250000.0,linux,160000.0,90000.0,56.25
+2,positive,php7 + postgresql,65,262500.0,postgresql,175000.0,87500.0,50.0
+2,negative,joomla cms + php,30,67500.0,php,145000.0,-77500.0,-53.45
+2,negative,docker + rest api,42,115000.0,docker,180000.0,-65000.0,-36.11
+2,negative,cms wordpress + mysql,60,90000.0,mysql,150000.0,-60000.0,-40.0
+2,negative,docker + vue.js,30,120000.0,docker,180000.0,-60000.0,-33.33
+2,negative,cms wordpress + php,115,90000.0,php,145000.0,-55000.0,-37.93
+3,positive,mysql + php7 + rabbitmq,41,350000.0,mysql + rabbitmq,200000.0,150000.0,75.0
+3,positive,php + rabbitmq + sql,41,262500.0,php + sql,137500.0,125000.0,90.91
+3,positive,php + rabbitmq + ооп,40,250000.0,php + ооп,132500.0,117500.0,88.68
+3,positive,api + mysql + php7,38,262500.0,api + mysql,147500.0,115000.0,77.97
+3,positive,api + mysql + rabbitmq,35,262500.0,api + mysql,147500.0,115000.0,77.97
+3,negative,docker + php + rest api,37,115000.0,docker + php,180000.0,-65000.0,-36.11
+3,negative,docker + php + vue.js,30,120000.0,docker + php,180000.0,-60000.0,-33.33
+3,negative,cms wordpress + mysql + php,59,90000.0,mysql + php,145000.0,-55000.0,-37.93
+3,negative,cms wordpress + git + php,39,90000.0,git + php,140000.0,-50000.0,-35.71
+3,negative,memcached + php + rabbitmq,36,175000.0,php + rabbitmq,225000.0,-50000.0,-22.22

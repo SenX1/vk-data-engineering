@@ -1,0 +1,74 @@
+[
+  {
+    "method": "mapreduce",
+    "attempt": 1,
+    "seconds": 14.864,
+    "peak_rss_bytes": 250150912,
+    "peak_rss_mb": 250.15,
+    "exit_code": 0
+  },
+  {
+    "method": "duckdb",
+    "attempt": 1,
+    "seconds": 9.387,
+    "peak_rss_bytes": 2034401280,
+    "peak_rss_mb": 2034.4,
+    "exit_code": 0
+  },
+  {
+    "method": "mapreduce",
+    "attempt": 2,
+    "seconds": 14.69,
+    "peak_rss_bytes": 249032704,
+    "peak_rss_mb": 249.03,
+    "exit_code": 0
+  },
+  {
+    "method": "duckdb",
+    "attempt": 2,
+    "seconds": 9.086,
+    "peak_rss_bytes": 2030477312,
+    "peak_rss_mb": 2030.48,
+    "exit_code": 0
+  },
+  {
+    "method": "mapreduce",
+    "attempt": 3,
+    "seconds": 14.571,
+    "peak_rss_bytes": 249479168,
+    "peak_rss_mb": 249.48,
+    "exit_code": 0
+  },
+  {
+    "method": "duckdb",
+    "attempt": 3,
+    "seconds": 9.3,
+    "peak_rss_bytes": 2029166592,
+    "peak_rss_mb": 2029.17,
+    "exit_code": 0
+  },
+  {
+    "method": "duckdb-optimized",
+    "attempt": 1,
+    "seconds": 8.636,
+    "peak_rss_bytes": 1177481216,
+    "peak_rss_mb": 1177.48,
+    "exit_code": 0
+  },
+  {
+    "method": "duckdb-optimized",
+    "attempt": 2,
+    "seconds": 8.524,
+    "peak_rss_bytes": 1157349376,
+    "peak_rss_mb": 1157.35,
+    "exit_code": 0
+  },
+  {
+    "method": "duckdb-optimized",
+    "attempt": 3,
+    "seconds": 8.485,
+    "peak_rss_bytes": 1159479296,
+    "peak_rss_mb": 1159.48,
+    "exit_code": 0
+  }
+]

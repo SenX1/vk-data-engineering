@@ -1,0 +1,7 @@
+{
+  "independent_sql_checks": 88,
+  "all_passed": true,
+  "php_rows": 5381,
+  "salary_rows": 2529,
+  "median": 150000.0
+}

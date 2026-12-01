@@ -1,0 +1,21 @@
+{
+  "method": "duckdb",
+  "read_rows": 229388,
+  "selected_rows": 5381,
+  "with_skills": 4379,
+  "counts": {
+    "1": {
+      "unique": 953,
+      "occurrences": 31831
+    },
+    "2": {
+      "unique": 15915,
+      "occurrences": 135356
+    },
+    "3": {
+      "unique": 127462,
+      "occurrences": 472067
+    }
+  },
+  "duckdb_version": "2.0.1"
+}
