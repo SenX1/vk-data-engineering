@@ -1,0 +1,391 @@
+{
+  "bucket": "vkedu-lab06",
+  "objects": [
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-02ddbc88-fdce-45a1-bc3f-e2c105dfe03a.parquet",
+      "bytes": 12415816
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-18b9046b-6eea-4f25-bb1e-5c9d983fe3ee.parquet",
+      "bytes": 12126549
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-24af934b-ff3e-448b-a1a9-8a9e55b49474.parquet",
+      "bytes": 11992702
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-27f001e0-4ff8-485b-9be9-322894113f26.parquet",
+      "bytes": 12434309
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-41098367-3d42-4c5d-aea5-0e8745692a74.parquet",
+      "bytes": 12142322
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-4ea622b8-3735-4693-b3cf-01f113e0e8cc.parquet",
+      "bytes": 12240676
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-8d391bff-86e6-4660-b0bc-f5484910ed0a.parquet",
+      "bytes": 12160478
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-8fb9e58b-1ec9-4c1b-86cd-b7c1f9ac8cae.parquet",
+      "bytes": 11926602
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-b1adc785-5237-48f3-9068-d9410b30b7b8.parquet",
+      "bytes": 11811106
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-b385b00d-0d86-4a52-b690-6e5469725618.parquet",
+      "bytes": 10814895
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-c145c2ee-a6b9-4804-abf5-e8993890e9f6.parquet",
+      "bytes": 12006377
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-d074d8a3-6e24-459b-94bc-c478532a0bfc.parquet",
+      "bytes": 11877245
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-e97d7c16-a0de-494b-a07a-81363b0bebf2.parquet",
+      "bytes": 12376805
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-e9dbb75a-bf1e-4bad-9cde-5df6b5b8c6a0.parquet",
+      "bytes": 12414169
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-ef27a692-400a-4e54-89bb-9be23c1a4fe5.parquet",
+      "bytes": 12632071
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-f7213c07-70ab-433f-86a8-1134ccbb22f0.parquet",
+      "bytes": 12729055
+    },
+    {
+      "key": "warehouse/bronze/vacancies/data/00000-0-fcb17a5f-ba09-46d8-b6b6-4cbe36946b10.parquet",
+      "bytes": 11412021
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00000-9260bd1c-1fe7-46d0-b3c0-52a63ebe7bd0.metadata.json",
+      "bytes": 1996
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00001-a706935f-81e7-404b-85b9-a2a4f918b856.metadata.json",
+      "bytes": 2826
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00002-0588c232-aa35-484e-8cc3-445acbe85c0d.metadata.json",
+      "bytes": 3600
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00003-a6db0a2f-d044-48c6-8807-f56350a1a996.metadata.json",
+      "bytes": 4374
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00004-c821fcc5-0de3-4eee-82b7-b78d5250c0c6.metadata.json",
+      "bytes": 5148
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00005-57b3d58c-18ea-44f6-a139-22aedec455f0.metadata.json",
+      "bytes": 5922
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00006-61293d4b-9f25-4c96-bf06-38d29c4e801e.metadata.json",
+      "bytes": 6696
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00007-c19ee2c9-9a2f-48be-917b-db872a1c02b2.metadata.json",
+      "bytes": 7470
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00008-1a12d440-daea-4e54-b10b-967808b30a6e.metadata.json",
+      "bytes": 8240
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00009-b817c8d0-38a7-4776-b224-e051ad276ac4.metadata.json",
+      "bytes": 9017
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00010-9c45f710-bd59-4102-809e-6cec08a4b35b.metadata.json",
+      "bytes": 9796
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00011-69b77433-e2d6-43e0-bf2b-d7a80c090628.metadata.json",
+      "bytes": 10574
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00012-3d2628bb-3d8f-42a8-aa49-491cd9716bd0.metadata.json",
+      "bytes": 11352
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00013-21b8c696-0d69-438c-aac1-e1846e2058d1.metadata.json",
+      "bytes": 12125
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00014-b5483d5a-bd61-405c-9779-59f800f76e49.metadata.json",
+      "bytes": 12904
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00015-00fad788-9767-4c55-9dff-df302401218b.metadata.json",
+      "bytes": 13682
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00016-c27a19b6-22ab-4fdc-aed7-5efa7295b834.metadata.json",
+      "bytes": 14460
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/00017-29e5793e-bdb0-4ea7-b527-431e601b1689.metadata.json",
+      "bytes": 15238
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/02ddbc88-fdce-45a1-bc3f-e2c105dfe03a-m0.avro",
+      "bytes": 6170
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/18b9046b-6eea-4f25-bb1e-5c9d983fe3ee-m0.avro",
+      "bytes": 6114
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/24af934b-ff3e-448b-a1a9-8a9e55b49474-m0.avro",
+      "bytes": 6168
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/27f001e0-4ff8-485b-9be9-322894113f26-m0.avro",
+      "bytes": 6165
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/41098367-3d42-4c5d-aea5-0e8745692a74-m0.avro",
+      "bytes": 6121
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/4ea622b8-3735-4693-b3cf-01f113e0e8cc-m0.avro",
+      "bytes": 6133
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/8d391bff-86e6-4660-b0bc-f5484910ed0a-m0.avro",
+      "bytes": 6167
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/8fb9e58b-1ec9-4c1b-86cd-b7c1f9ac8cae-m0.avro",
+      "bytes": 6129
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/b1adc785-5237-48f3-9068-d9410b30b7b8-m0.avro",
+      "bytes": 6175
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/b385b00d-0d86-4a52-b690-6e5469725618-m0.avro",
+      "bytes": 6167
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/c145c2ee-a6b9-4804-abf5-e8993890e9f6-m0.avro",
+      "bytes": 6160
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/d074d8a3-6e24-459b-94bc-c478532a0bfc-m0.avro",
+      "bytes": 6115
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/e97d7c16-a0de-494b-a07a-81363b0bebf2-m0.avro",
+      "bytes": 6176
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/e9dbb75a-bf1e-4bad-9cde-5df6b5b8c6a0-m0.avro",
+      "bytes": 6170
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/ef27a692-400a-4e54-89bb-9be23c1a4fe5-m0.avro",
+      "bytes": 6169
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/f7213c07-70ab-433f-86a8-1134ccbb22f0-m0.avro",
+      "bytes": 6170
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/fcb17a5f-ba09-46d8-b6b6-4cbe36946b10-m0.avro",
+      "bytes": 6164
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-1831719093844558367-0-ef27a692-400a-4e54-89bb-9be23c1a4fe5.avro",
+      "bytes": 2520
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-1904597741520712358-0-4ea622b8-3735-4693-b3cf-01f113e0e8cc.avro",
+      "bytes": 1788
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-2874975098598052446-0-e97d7c16-a0de-494b-a07a-81363b0bebf2.avro",
+      "bytes": 2204
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-3341235152308104624-0-8fb9e58b-1ec9-4c1b-86cd-b7c1f9ac8cae.avro",
+      "bytes": 2064
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-3346124368643265616-0-27f001e0-4ff8-485b-9be9-322894113f26.avro",
+      "bytes": 1862
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-4271165512143397386-0-b1adc785-5237-48f3-9068-d9410b30b7b8.avro",
+      "bytes": 1966
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-443819553826812841-0-d074d8a3-6e24-459b-94bc-c478532a0bfc.avro",
+      "bytes": 2383
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-4606579302143983294-0-c145c2ee-a6b9-4804-abf5-e8993890e9f6.avro",
+      "bytes": 2295
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-4635733506936574943-0-b385b00d-0d86-4a52-b690-6e5469725618.avro",
+      "bytes": 2563
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-483385434195313268-0-41098367-3d42-4c5d-aea5-0e8745692a74.avro",
+      "bytes": 2154
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-4908183228515263074-0-fcb17a5f-ba09-46d8-b6b6-4cbe36946b10.avro",
+      "bytes": 2109
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-5777323542338998441-0-8d391bff-86e6-4660-b0bc-f5484910ed0a.avro",
+      "bytes": 2429
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-7579657774614878348-0-02ddbc88-fdce-45a1-bc3f-e2c105dfe03a.avro",
+      "bytes": 2247
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-7808930040162982009-0-e9dbb75a-bf1e-4bad-9cde-5df6b5b8c6a0.avro",
+      "bytes": 2338
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-8011924149573970126-0-f7213c07-70ab-433f-86a8-1134ccbb22f0.avro",
+      "bytes": 2475
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-8645776825117987851-0-24af934b-ff3e-448b-a1a9-8a9e55b49474.avro",
+      "bytes": 1915
+    },
+    {
+      "key": "warehouse/bronze/vacancies/metadata/snap-8867117270886390776-0-18b9046b-6eea-4f25-bb1e-5c9d983fe3ee.avro",
+      "bytes": 2014
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/data/00000-0-0ff7c8f9-6058-4d5d-9cb3-ef1dc0356360.parquet",
+      "bytes": 702436
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/data/00000-0-754f731c-51c8-4f32-8ac1-ea8327d417ef.parquet",
+      "bytes": 718804
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/00000-23252d4a-a8fa-4c90-a45e-356b3ee56d65.metadata.json",
+      "bytes": 1160
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/00001-73339f7a-72cb-44ae-b2ee-9c41c85962c6.metadata.json",
+      "bytes": 1994
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/00002-8d604a1b-8dd7-4065-ad8d-3ca2efc35074.metadata.json",
+      "bytes": 2211
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/00003-0e1556dd-42a8-4435-b7e7-e2fdfd1c307a.metadata.json",
+      "bytes": 3601
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/0ff7c8f9-6058-4d5d-9cb3-ef1dc0356360-m0.avro",
+      "bytes": 4858
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/754f731c-51c8-4f32-8ac1-ea8327d417ef-m0.avro",
+      "bytes": 4864
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/7f8540f5-128c-4a05-9568-cce32e94404c-m0.avro",
+      "bytes": 4858
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/snap-5269526078175289759-0-7f8540f5-128c-4a05-9568-cce32e94404c.avro",
+      "bytes": 1808
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/snap-6172002698611476507-0-754f731c-51c8-4f32-8ac1-ea8327d417ef.avro",
+      "bytes": 1809
+    },
+    {
+      "key": "warehouse/gold/skill_salaries/metadata/snap-9201368781195931759-0-0ff7c8f9-6058-4d5d-9cb3-ef1dc0356360.avro",
+      "bytes": 1794
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2023-12/00000-0-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 24537
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-01/00000-9-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 22116
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-02/00000-3-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 33558
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-03/00000-5-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 38827
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-04/00000-7-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 19738
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-05/00000-6-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 25830
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-06/00000-8-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 22340
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-07/00000-4-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 29108
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-08/00000-2-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 40727
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/data/publication_month=2024-09/00000-1-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.parquet",
+      "bytes": 35258
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/metadata/00000-54ba3d2b-1d3b-4d99-a3f1-143e1dce9fcb.metadata.json",
+      "bytes": 2071
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/metadata/00001-2e6161f4-ef10-4bf3-b843-94f8a3d87bdf.metadata.json",
+      "bytes": 2338
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/metadata/00002-0d116e20-1f84-4727-9bfa-7c6f5d31fc7e.metadata.json",
+      "bytes": 3204
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/metadata/b6b06125-d879-41f4-b8e6-36aa0fd2f0ec-m0.avro",
+      "bytes": 11621
+    },
+    {
+      "key": "warehouse/silver/php_vacancies/metadata/snap-3551614059424819177-0-b6b06125-d879-41f4-b8e6-36aa0fd2f0ec.avro",
+      "bytes": 1805
+    }
+  ],
+  "object_count": 96,
+  "bytes": 207573852
+}

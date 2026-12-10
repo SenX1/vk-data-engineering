@@ -1,0 +1,954 @@
+﻿skill1,vacancies
+*nix,1
+*nix консоли,1
+*nix системы,2
+.net framework,2
+.netframework,1
+1c,2
+1c-bitrix,7
+1c: бухгалтерия,1
+1c: предприятие,1
+1с,1
+1с битрикс,2
+1с программирование,10
+1с-bitrix,1
+1с-битрикс,499
+1с-битрикс управления сайтом,1
+1с-битрикс: управление сайтами,1
+1с: логистика,1
+1с: управление торговлей,1
+3d-моделей в blender,11
+acid,1
+active directory,1
+activerecord,7
+adobe photoshop,24
+agile,14
+agile project management,16
+ajax,173
+akeneo,4
+allfusion erwin data modeler,2
+alpine,1
+alpine.js,2
+amazon web services,2
+amocrm,36
+amphp,2
+amqp,2
+android,3
+android sdk,1
+angular,12
+angularjs,33
+ansible,2
+apache,14
+apache http server,11
+apache kafka,37
+api,517
+"api (soap, rest, json)",1
+api bitrix,1
+api key,1
+api битрикса,2
+api мойсклад,1
+ar,1
+artefactory,1
+artificial intelligence,1
+asana,1
+asterisk,9
+atlassian confluence,17
+atlassian jira,54
+avid media composer,2
+aws,11
+azure,1
+b2b,2
+back-end,2
+backbone,2
+backend,248
+backend php,1
+backend разработка,1
+backender,2
+bash,13
+bdd,3
+beanstalkd,7
+bekend,4
+big data,6
+billing,1
+bitbucket,11
+bitrix,232
+bitrix 24,1
+bitrix d7,1
+bitrix framework,26
+bitrix24,40
+bitrix24(коробочная версия).,1
+bitrixframework,1
+blade,4
+blockchain,1
+bootstrap,155
+browserstack,2
+buggregator,1
+bun,1
+business english,3
+c#,11
+c++,4
+c/c++,1
+cades,1
+centos,6
+centrifugo,3
+chatgpt,1
+ci,7
+ci/cd,78
+ci/cd - jenkins,4
+clean architecture,1
+clean code,4
+clickhouse,121
+clickup,2
+cloud s3,1
+cms,16
+cms bitrix,33
+cms modx,4
+cms opencart,3
+cms wordpress,187
+cms «1с-битрикс» • sql • mysql • git • php • jquery • json,1
+code review,5
+codeception,23
+codeighniter 2,2
+codeigniter,26
+codeigniter 4,2
+codelgniter framework,3
+composer,61
+confluence,4
+core,1
+cors,2
+couchbase,2
+cqrs,2
+craft cms,1
+critical thinking and problem solving,1
+crm,49
+crm bitrix24,2
+crm битрикс 24,1
+crm системы,1
+crm-системы,1
+cron,1
+cs-cart,5
+css,681
+css (scss),1
+css 3.0,8
+css-верстка,5
+css3,211
+css3 mysql,2
+curl,1
+cypress,3
+cистемы управления базами данных,4
+d7,15
+dart,4
+data structures,1
+ddd,54
+debian,15
+design patterns,6
+development,1
+devops,2
+di,1
+discord,2
+django,2
+django framework,4
+docer,2
+docker,964
+docker compose,6
+docker(-compose),1
+docker-compose,32
+doctrin orm,1
+doctrine,22
+doctrine orm,1
+doctrineorm,3
+dreamweaver,1
+drupal,2
+drupal api,1
+dry,17
+e-commerce,8
+ecmascript 6,1
+eda,2
+elasticsearch,130
+elastisearch,1
+elementator,1
+elixir,1
+elk,5
+eloquent,3
+english,5
+entityframework,1
+erp,7
+erp systems,1
+erp-системы на базе 1с,1
+es6,3
+esb,1
+evocms,1
+express.js,3
+ext js,16
+extjs,1
+extreact,1
+fabricjs,3
+facebook api,2
+falcon,1
+fastapi,5
+fenom,6
+figma,15
+filament,1
+fintech,2
+flash mysql,10
+flask,2
+flex,3
+flexbox,2
+flutter,4
+framework,2
+frontend,33
+ftp,2
+full stack,5
+full stack php,1
+full-stack,2
+fullstack,4
+fullstack-разработка,2
+gamedev,2
+gcp,2
+git,1809
+git flow,1
+"git, mysql, php, php >= 7.2, yii 1, 2",1
+git-flow,11
+gitflow,2
+github,42
+gitlab,52
+gitlab ci,18
+gitlab ci/cd,9
+go,69
+golang,100
+google api,2
+google auth,2
+google cloud,3
+google cloud log explorer,4
+google cloud platform,4
+google cloud storage,4
+google play,2
+google spanner,3
+grafana,16
+graphql,20
+graylog,1
+grid,1
+grpc,29
+gulp,16
+helpdesk,1
+highload,49
+highload-проекты,2
+horizon,1
+htm5l,1
+html,908
+"html, css, препроцессоры.",1
+html-верстка,8
+html/css,35
+html/css/javascript,1
+html5,283
+http,43
+http api,2
+https,7
+hypersonic sql,4
+ide,2
+ingerations,1
+ios,3
+iptv,1
+itil,1
+itsm,2
+java,42
+java ee,2
+java script,38
+java se,2
+javascrip,1
+javascript,1202
+"javascript ( jquery, ajax )",1
+javascript (es5/es6),3
+javascript (es6),2
+"javascript, html, css",1
+jenkins,15
+jetbrains phpstom,1
+jetbrains phpstorm,26
+jira,25
+jmeter,1
+joomla,1
+joomla cms,39
+jquery,484
+js,192
+"js, html, css",1
+"js, jquery, ajax",1
+js/ajax,5
+js/html/css,2
+js/jquery,1
+js/ts,1
+js/vue,1
+json,31
+json api,89
+json rest api,1
+k8s,20
+kafka,126
+kanban,8
+kibana,18
+kiss,12
+kotlin,2
+kphp,3
+kubernetes,80
+lamp,4
+landing page,1
+langchain,1
+laravel,1441
+laravel 10,2
+laravel 6.х - 10.x,1
+laravel 8+,1
+laravel 8.8,2
+laravel 9,2
+laravel horizon,12
+laravel nova,1
+laravel php,1
+laravel sanctum,2
+laravel telescope,2
+laravel tinker,2
+laravel9,8
+lavarel,2
+leadership,1
+leadership development,1
+legacy,2
+legacy code management,1
+less,5
+linux,620
+linux (ubuntu),7
+linux ubuntu,1
+llm,4
+lms,4
+lms moodle,2
+logstash,8
+lumen,11
+mac os,1
+magento,14
+magento 2,1
+make,1
+mamp,3
+manticore search,6
+mariadb,68
+maridadb,2
+material design,1
+meilisearch,1
+memcache,1
+memcached,78
+mercurial,1
+message brokers,1
+microservices,2
+microsoft powerpoint,1
+"middle, middle+",1
+miro,2
+modx,33
+modx cms,1
+modx revo,1
+moment,1
+mongodb,176
+moodle,5
+ms access,1
+ms project,1
+ms sql,106
+msa,1
+mssql,11
+mustache,1
+mvc,182
+mvp,10
+my sql,2
+mysql,2263
+mysql 5.7,4
+mysql 8,1
+mysql/mariadb,1
+mysql/pgsql,1
+nats,3
+netcat cms,1
+networking,1
+next,3
+next.js,2
+nextjs,3
+nginx,166
+nginx/apache,1
+nixos,1
+no code,1
+node.js,95
+nodejs,4
+nosql,70
+npm,1
+nuxt,5
+nuxt.js,5
+nuxt3,1
+nuxtjs,2
+oauth,1
+oauth2,1
+october,3
+october cms,2
+octobercms,1
+oop,22
+openai tools,1
+openapi,4
+openapi / swagger,2
+openapi\swagger,2
+opencart,17
+opensearch,7
+openssl,1
+oracle,15
+oracle pl/sql,4
+oral and written communications skills,1
+orm,40
+oro,1
+orocrm,1
+paas,1
+pandas,2
+pbn,1
+pdo,1
+pentest,1
+percona,2
+phalcon,10
+phoenix,1
+photoshop,1
+php,4033
+php (7.4 / 8.2),2
+php 5.3 - 8.2,1
+php 7,5
+php 7+,4
+"php 7+ и современные паттерны разработки (ооп, solid, mvc)",1
+"php 7, javascript, эффективная коммуникация, системное мышление, ответственность, адаптивность",3
+"php 7,8",1
+php 7.0+,8
+php 7.2,7
+php 7.4,5
+php 7.4+,3
+php 7.х +,1
+php 7/8,9
+php 8,10
+php 8.2,1
+php 8.x,2
+php >= 7.2,3
+php cs fixer,4
+php developer,1
+php unit,1
+php разработки,1
+"php, symfony, js, postgresql, postgress",2
+php-fpm,5
+php-разработчик,2
+php4,2
+php5,147
+php7,212
+php7+,7
+php7.3+,1
+php7.4,1
+php7/8,2
+php8,54
+php8.2,8
+php8.3,1
+php_fpm,3
+phpmyadmin,33
+phpstan,7
+phpstorm,1
+phpstrom,3
+phpunit,69
+pl/sql,2
+pony orm,1
+portainer,2
+posgresql,4
+postgesql,2
+postgres,5
+postgresql,1030
+postgresql 13.2,1
+postgresql\psql,1
+postgress,2
+postman,12
+prestashop,2
+processwire,1
+professionalism and strong work ethic,1
+project management,2
+prometheus,8
+protobuf,1
+psalm,17
+psr,18
+psr-12,2
+pydantic,2
+python,83
+qa,1
+quasar framework,1
+rabbitmq,560
+radis,1
+react,102
+react js,1
+react native,7
+react.ja,1
+react.js,14
+reactjs,15
+rector php,4
+redash,4
+redis,570
+redis stableversion (5),1
+redmine,10
+redux,5
+redux toolkit,1
+regex,1
+regexp,1
+reindexer,1
+replication,1
+rest,299
+rest api,197
+restapi,11
+restful,3
+restful api,20
+restful apis,1
+retail,1
+retailcrm,1
+roadrunner,6
+roistat,1
+ruby,3
+rxjs,2
+s3,10
+saas,7
+sass,15
+sass/less,3
+sass/scss,4
+scrum,37
+scss,12
+selenium,2
+selenium ide,1
+sentry,9
+seo,5
+seo оптимизация,4
+sharding,1
+shell,1
+shop script,4
+shopify,4
+siem системы,2
+simfony,1
+simphony,1
+sla,1
+slack,1
+slim,16
+slim framework,8
+smarty,12
+soa,7
+soap,57
+socket.io,3
+sold,1
+solid,181
+solid/dry/kiss,6
+spa,11
+specifications,1
+sphinx,48
+sphinxsearch,1
+spring,2
+spring framework,3
+sql,861
+sql запросы,30
+sqlalchemy,2
+sqlserver,1
+sqrs,8
+sre,2
+ssh,5
+ssl/tls,1
+ssr,1
+sugarcrm,2
+supervisord,1
+svn,18
+swagger,26
+swoole,3
+symfony,919
+symfony (5.4 / 6.2),2
+symfony 5,4
+symfony 5-6,1
+symfony 5.4,1
+symfony 7,3
+symfony4/5,2
+sympfony,1
+symphony,6
+tailwind,2
+tailwind css,2
+tarantool,1
+tasks tracking sytems,1
+tcp/ip,4
+tdd,21
+tdorp,2
+team management,6
+teamcity,6
+teamleading,12
+teamwork and collaboration,1
+telegram,1
+telegram api,1
+telegram bot api,1
+three.js,11
+threejs,3
+tilda,1
+traefik,1
+transact-sql,1
+travis ci,1
+trello,6
+twig,8
+twitter bootstrap,3
+typescript,47
+ubuntu,2
+ubuntu server,8
+ui,1
+ui/ux,1
+uikit,2
+umi cms,1
+uml,2
+undetectedchromedrriver,2
+unit test,3
+unit testing,46
+unix,44
+unix/linux,1
+usability,1
+ux,1
+vagrant,3
+vanilla js,2
+vanilla php,3
+vcs,1
+vertica,6
+vim,1
+visual c++,1
+vite,1
+voip,1
+vue,75
+vue 3,1
+vue 3.х,1
+vue.js,177
+vue.js 2.6,1
+vue2,1
+vue3,12
+vuejs,120
+vuejs (nuxtjs),3
+vuejs 2,3
+vuex/pinia,1
+waf,1
+web,13
+web api,1
+web application development,14
+web design,1
+web rtc,1
+web аналитика,2
+web разработчик,3
+web-socket,2
+web-дизайн,9
+web-разработка,1
+webasyst,6
+webflow,1
+webgl,14
+webpack,13
+websocket,6
+websockets,19
+whmcs,3
+windows,1
+windows server,1
+windows server 2016,3
+winter cms,1
+wmic,3
+woocommerce,3
+wordpress,24
+wss,2
+xdebug,3
+xml,77
+xml/xslt,2
+yagni,3
+yandex maps api,1
+yandex tracker,1
+yandexmaps api,1
+yandexs3,2
+yii,379
+yii 1,1
+yii 2,7
+yii1,2
+yii2,353
+yii2 framework,1
+yii2 или другие mvc фреймворки,2
+youtrack,10
+zabbix,3
+zend,3
+zend framework,32
+автоматизация продаж,1
+автоматизация процессов,2
+автоматизация технологических процессов,1
+адаптивная верстка,24
+адаптивная вёрстка,1
+адаптивность,4
+администрирование,1
+администрирование процесса обучения,1
+администрирование сайтов,40
+администрирование серверов,2
+администрирование серверов linux,9
+аис,1
+аккуратность,1
+алгоритмы,3
+алгоритмы и структуры данных,4
+анализ кода,1
+аналитика и декомпозиция,1
+аналитический склад ума,10
+аналитическое мышление,10
+английский,1
+английский язык,108
+английский язык (upper-intermediate),1
+архитектура,1
+архитектурная деятельность,3
+б24,1
+база данных,1
+базовые знания html,1
+базовые знания html и css,2
+базы данных,69
+бизнес-анализ,1
+бизнес-процессы,2
+битикс24,2
+битрикс,14
+битрикс 24,20
+битрикс24,96
+битрикс24 api,1
+блочная верстка,3
+бус,2
+быстрая обучаемость,1
+быстрое обучение,1
+бэм,1
+валидная верстка,2
+веб разработчик,3
+веб-дизайн,3
+веб-программирование,293
+веб-разработка,3
+верстка,14
+верстка макета,1
+верстка сайтов,3
+внимательность,2
+"внимательность к деталям, способность работать с большими массивами информации",10
+"внимательность, ответственность",13
+внутренняя оптимизация сайта,2
+выдерживание сроков и качества,1
+высокая скорость печати,1
+высокая степень ответственности,1
+высоконагруженные сисемы,1
+высоконагруженные системы,4
+гибкость,2
+грамотная речь,5
+грамотная устная и письменная речь,1
+грамотность,2
+графические редакторы,1
+деловая коммуникация,5
+деловая переписка,3
+деловое общение,1
+диагностика пк,1
+дисциплинированность,1
+договорная работа,2
+желание развиваться,2
+желание расти и развиваться,1
+желание учиться и развиваться,38
+"знакомство с шаблонами проектирования grasp, gof",2
+"знание html, css, bootstrap, js, jquery, ajax",1
+знание it программ,1
+знание ms office,8
+знание php,1
+знание ядра d7,1
+инициативность,2
+интеграция,3
+информационные технологии,1
+исполнение поручений руководителя,2
+исполнительность,9
+ит-архитектура,2
+кafka,3
+киберспор,1
+клиент-сервер,2
+клиент-серверная архитектура,2
+командная работа,13
+командная разработка,1
+командный игрок,3
+коммерческая разработка,1
+коммуникабельность,20
+"коммуникабельность, ответственность",10
+коммуникативность,3
+коммуникативные навыки,6
+композит,1
+контроль качества,1
+корпоративная этика,1
+креативность,3
+криптовалюта,1
+критически мыслить,3
+кроссбраузерная верстка,26
+ларавел,1
+ларавель,1
+лендинг,1
+лидерские качества,15
+лидерство,1
+логика,4
+логическое мышление,4
+микросервисная архитектура,23
+микросервисы,8
+многозадачность,7
+мобильность,1
+моделирование бизнес процессов,2
+мотивация персонала,2
+набор текста,1
+навыки продаж,3
+навыки работы с консолью linux,1
+написание кода,1
+написание сложных запросов и их оптимизация,2
+наполнение контентом,11
+настройка vps/vds серверов,3
+настройка по,1
+настройка серверов,3
+настройка сетевых подключений,1
+начало карьеры,1
+немецкий язык,3
+обработка информаци,2
+обучаемость,8
+обучение,1
+обучение и развитие,34
+ооп,813
+оперативный поиск информации в сети интернет,1
+опп,2
+оптимизация бизнес-процессов,2
+оптимизация запросов,1
+оптимизация кода,70
+оптимизация процессов,2
+оптимизация структуры бд,1
+опыт в разработке проектов с нуля. самоорганизованность. умение разбираться в чужом коде.,2
+"опыт работы с docker, rabbitmq",1
+опыт работы с postgresql/mongodb/redis,2
+опыт работы с rest api,1
+опыт руководства,1
+организаторские навыки,4
+организационное проектирование,3
+организованность,2
+ориентация на результат,11
+основы html,2
+ответственность,38
+ответственность и пунктуальность,11
+"ответственность, дисциплинированность, усидчивость, внимательность",2
+отказоустойчивый кластер,1
+отличное знание пк,1
+оформление документации,2
+парсинг,1
+парсинг данных,2
+партнёрский маркетинг,1
+паттерны проектирования,16
+планирование карьеры,1
+подбор персонала,1
+поддержка существующих решений,2
+позитивное мышление,7
+пользователь пк,13
+понимание структуры xml,1
+постановка задач разработчикам,4
+преподавание,2
+принципs проектирования реляционных бд,1
+проактивность,2
+проведение тестирований,1
+програмист,1
+программинг 1с bitrix,3
+программирование,2
+программист,2
+продвинутый пользователь пк,3
+проектирование,1
+проектирование по,2
+пунктуальность,6
+рostgresql,3
+работа в команде,123
+работа в условиях многозадачности,20
+работа с базами данных,59
+работа с большим объемом информации,11
+работа с доменами,1
+работа с системами аналитики,1
+работа с чужим кодом,1
+работоспособность,3
+развитие продаж,3
+разговорный английский,1
+разработка api,1
+разработка cms,15
+разработка веб-приложений,2
+разработка интернет-магазинов,1
+разработка кода,2
+разработка компонентов и модулей,1
+разработка компьютерных игр,2
+разработка нового продукта,2
+разработка по,84
+разработка продукта,4
+разработка сайта,1
+разработка тестирования,1
+разработка технических заданий,9
+разработчик,1
+расстановка приоритетов,3
+регулярные выражения,1
+реляционные бд,2
+рефакторинг кода,35
+решение конфликтов,1
+решение нестандартных задач,1
+рнр,15
+рнр 7/8,2
+розничная торговля,1
+розничный сайт,1
+руководство коллективом,10
+руководство командой разработчиков,7
+с#,4
+сlickнouse,3
+самостоятельность,2
+семантическая верстка,2
+серверное программирование,1
+сертификат 1с-битрикс,2
+системная интеграция,3
+системное мышление,4
+системность,3
+системный подход,2
+системы контроля версий,4
+скраппинг,1
+создание сайтов,18
+способность обучать других,1
+способность эффективно решать проблемы,1
+стабильность,4
+стажер,2
+стратегическое мышление,5
+стремление к освоению новых технологий,1
+стремление к профессиональному развитию,1
+стремление к профессиональному росту,13
+стрессоустойчивость,2
+субд,24
+субд (pgsql),2
+субд mysql,2
+субд oracle,1
+сэд,1
+творческое мышление,1
+творчество,1
+тестирование,6
+техническая документация,3
+техническая защита информации,1
+техническая поддержка,2
+техническая поддержка пользователей,1
+техническое задание,2
+торговля,1
+торговый маркетинг,1
+точность оценки трудозатрат,1
+транзакции,1
+трудоспособность,2
+удаленная работа,79
+умеешь работать в linux (или unix подобным ос),1
+умение адаптироваться,8
+умение верстать адаптивно,1
+умение вести переписку,1
+умение организовать работу,1
+"умение организовать работу, планировать, принимать решения",1
+умение писать документацию,1
+"умение писать чистый код, понимание принципов ооп, solid",2
+умение планировать,1
+умение работать в условиях многозадачности,4
+умение работать руками,1
+умение работать с бд,1
+умение работать с детьми,1
+умение читать чужой код,2
+управление временем,4
+управление командой,16
+управление проектами,9
+управление разработкой,3
+управление эффективностью,2
+управленческие навыки,1
+фреймворк,2
+фреймворки,2
+фронтенд-вёрстка,2
+фулл-стек,1
+фуллстек,1
+хороший человек,1
+целеустремленность,1
+чтение чужого кода,1
+экологичность,2
+электронный документооборот,1
+эцп,1
+ядро d7,1
+● bitrix24,1
+● пунктуальность,1
+● уверенный пользователь пк,1

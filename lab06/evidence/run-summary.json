@@ -1,0 +1,8 @@
+{
+  "completed": true,
+  "seconds": 93.86,
+  "spark_version": "3.5.7",
+  "spark_master": "local[2]",
+  "warehouse": "s3://vkedu-lab06/warehouse",
+  "as_of": "2026-12-10"
+}

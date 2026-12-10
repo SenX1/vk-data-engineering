@@ -1,0 +1,6 @@
+.env
+tools/
+__pycache__/
+*.pyc
+spark-warehouse/
+derby.log

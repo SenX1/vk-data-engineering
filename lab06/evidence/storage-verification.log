@@ -1,0 +1,1 @@
+evidence/storage-verification.json {"fresh_process_catalog_read": true, "silver_partitions": 10, "silver_rows": 5381, "versions": [{"version": "hw3", "snapshot_id": 9201368781195931759, "rows": 144330, "all_exported_metrics_match": true}, {"version": "current", "snapshot_id": 6172002698611476507, "rows": 144330, "all_exported_metrics_match": true}]}

@@ -1,0 +1,73 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 525B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/lab06-builder:latest
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/vkedu-pairs:lab05
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 54B done
+#4 DONE 0.0s
+
+#5 [java 1/1] FROM docker.io/library/lab06-builder:latest@sha256:8e8237108d448c1624e0b32e2909c05a2550f9c27ecc2643abf03a7ba9bcb5c7
+#5 resolve docker.io/library/lab06-builder:latest@sha256:8e8237108d448c1624e0b32e2909c05a2550f9c27ecc2643abf03a7ba9bcb5c7
+#5 ...
+
+#6 [stage-1 1/5] FROM docker.io/library/vkedu-pairs:lab05@sha256:8d956c0ec55edc60d4c33ec1bbcdf4d34354a170591c5ec194a44e493023bfed
+#6 resolve docker.io/library/vkedu-pairs:lab05@sha256:8d956c0ec55edc60d4c33ec1bbcdf4d34354a170591c5ec194a44e493023bfed 2.0s done
+#6 DONE 2.0s
+
+#5 [java 1/1] FROM docker.io/library/lab06-builder:latest@sha256:8e8237108d448c1624e0b32e2909c05a2550f9c27ecc2643abf03a7ba9bcb5c7
+#5 resolve docker.io/library/lab06-builder:latest@sha256:8e8237108d448c1624e0b32e2909c05a2550f9c27ecc2643abf03a7ba9bcb5c7 2.0s done
+#5 DONE 2.0s
+
+#7 [stage-1 2/5] COPY --from=java /usr/java/openjdk-17 /opt/java
+#7 CACHED
+
+#8 [stage-1 3/5] WORKDIR /work
+#8 CACHED
+
+#9 [stage-1 4/5] RUN pip install --no-cache-dir pyspark==3.5.7 "pyiceberg[pyarrow,sql-sqlite,s3fs]==0.10.0"
+#9 CACHED
+
+#10 [stage-1 5/5] RUN pip install --no-cache-dir boto3==1.43.117 && pip check
+#10 2.173 Collecting boto3==1.43.117
+#10 2.438   Downloading boto3-1.43.117-py3-none-any.whl.metadata (6.6 kB)
+#10 2.448 Requirement already satisfied: botocore<1.44.0,>=1.43.117 in /usr/local/lib/python3.12/site-packages (from boto3==1.43.117) (1.43.117)
+#10 2.449 Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in /usr/local/lib/python3.12/site-packages (from boto3==1.43.117) (1.1.0)
+#10 2.450 Requirement already satisfied: s3transfer<0.20.0,>=0.19.0 in /usr/local/lib/python3.12/site-packages (from boto3==1.43.117) (0.19.3)
+#10 2.454 Requirement already satisfied: python-dateutil<3.0.0,>=2.1 in /usr/local/lib/python3.12/site-packages (from botocore<1.44.0,>=1.43.117->boto3==1.43.117) (2.9.0.post0)
+#10 2.455 Requirement already satisfied: urllib3!=2.2.0,<3,>=1.25.4 in /usr/local/lib/python3.12/site-packages (from botocore<1.44.0,>=1.43.117->boto3==1.43.117) (2.8.0)
+#10 2.461 Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/site-packages (from python-dateutil<3.0.0,>=2.1->botocore<1.44.0,>=1.43.117->boto3==1.43.117) (1.17.0)
+#10 2.515 Downloading boto3-1.43.117-py3-none-any.whl (140 kB)
+#10 2.718 Installing collected packages: boto3
+#10 2.719   Attempting uninstall: boto3
+#10 2.725     Found existing installation: boto3 1.44.16
+#10 2.768     Uninstalling boto3-1.44.16:
+#10 2.887       Successfully uninstalled boto3-1.44.16
+#10 3.038 Successfully installed boto3-1.43.117
+#10 3.039 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 3.351 
+#10 3.351 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#10 3.351 [notice] To update, run: pip install --upgrade pip
+#10 3.886 No broken requirements found.
+#10 DONE 4.7s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.3s done
+#11 exporting manifest sha256:c7187269cd17fd9f1b51c23afb0234dc3075fe9aedae664c77bece4954ba1ed6 0.0s done
+#11 exporting config sha256:bad6812b6f3c8d0db525f51e996ef79b9b09cad24d3b55186fda64ad765bc304 0.0s done
+#11 exporting attestation manifest sha256:8df0fc5fe993a971e3233385e6a4a50e67ec5e4c0fd2f0946a866e6cad376fc0 0.0s done
+#11 exporting manifest list sha256:57dc00c0d52d5cac3bc67f49a2443247a7fb7d0e08d29717fd4099ca6fbaed31
+#11 exporting manifest list sha256:57dc00c0d52d5cac3bc67f49a2443247a7fb7d0e08d29717fd4099ca6fbaed31 0.0s done
+#11 naming to docker.io/library/vkedu-lakehouse:lab06 done
+#11 unpacking to docker.io/library/vkedu-lakehouse:lab06 0.1s done
+#11 DONE 0.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/g26yrk6msi3n9psgv0oa6pf2d

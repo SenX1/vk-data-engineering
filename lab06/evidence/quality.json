@@ -1,0 +1,18 @@
+{
+  "rows": 5381,
+  "as_of": "2026-12-10",
+  "failed_checks": {
+    "required_fields": 0,
+    "publication_date": 0,
+    "salary_bounds": 0,
+    "ruble_currency": 2318,
+    "gross_flag": 2177,
+    "net_salary_range": 3,
+    "canonical_skills": 0,
+    "net_salary_rows": 3060,
+    "hw3_salary_rows": 2529,
+    "converted_gross_rows": 533
+  },
+  "policy": "Keep variant vacancies and flags; unsupported or invalid salary becomes null, not zero. Invalid publication date becomes null.",
+  "tax_assumption": "For this 2024 dataset gross ruble offers are multiplied by 0.87. This is a comparable monthly offer estimate, not individual annual tax calculation."
+}

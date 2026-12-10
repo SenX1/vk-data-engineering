@@ -1,0 +1,305 @@
+{
+  "snapshots": [
+    {
+      "committed_at": "2026-12-10 14:36:15.661000",
+      "snapshot_id": 9201368781195931759,
+      "parent_id": null,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/gold/skill_salaries/metadata/snap-9201368781195931759-0-0ff7c8f9-6058-4d5d-9cb3-ef1dc0356360.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "702436"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "144330"
+        ],
+        [
+          "total-data-files",
+          "1"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "144330"
+        ],
+        [
+          "total-files-size",
+          "702436"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-10 14:36:24.659000",
+      "snapshot_id": 5269526078175289759,
+      "parent_id": 9201368781195931759,
+      "operation": "delete",
+      "manifest_list": "s3://vkedu-lab06/warehouse/gold/skill_salaries/metadata/snap-5269526078175289759-0-7f8540f5-128c-4a05-9568-cce32e94404c.avro",
+      "summary": [
+        [
+          "removed-files-size",
+          "702436"
+        ],
+        [
+          "deleted-data-files",
+          "1"
+        ],
+        [
+          "deleted-records",
+          "144330"
+        ],
+        [
+          "total-data-files",
+          "0"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "0"
+        ],
+        [
+          "total-files-size",
+          "0"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-10 14:36:25.253000",
+      "snapshot_id": 6172002698611476507,
+      "parent_id": 5269526078175289759,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/gold/skill_salaries/metadata/snap-6172002698611476507-0-754f731c-51c8-4f32-8ac1-ea8327d417ef.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "718804"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "144330"
+        ],
+        [
+          "total-data-files",
+          "1"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "144330"
+        ],
+        [
+          "total-files-size",
+          "718804"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "history": [
+    {
+      "made_current_at": "2026-12-10 14:36:15.661000",
+      "snapshot_id": 9201368781195931759,
+      "parent_id": null,
+      "is_current_ancestor": true
+    },
+    {
+      "made_current_at": "2026-12-10 14:36:24.659000",
+      "snapshot_id": 5269526078175289759,
+      "parent_id": 9201368781195931759,
+      "is_current_ancestor": true
+    },
+    {
+      "made_current_at": "2026-12-10 14:36:25.253000",
+      "snapshot_id": 6172002698611476507,
+      "parent_id": 5269526078175289759,
+      "is_current_ancestor": true
+    }
+  ],
+  "refs": [
+    {
+      "name": "main",
+      "type": "BRANCH",
+      "snapshot_id": 6172002698611476507,
+      "max_reference_age_in_ms": null,
+      "min_snapshots_to_keep": null,
+      "max_snapshot_age_in_ms": null
+    },
+    {
+      "name": "hw3",
+      "type": "TAG",
+      "snapshot_id": 9201368781195931759,
+      "max_reference_age_in_ms": null,
+      "min_snapshots_to_keep": null,
+      "max_snapshot_age_in_ms": null
+    }
+  ],
+  "hw3_snapshot": 9201368781195931759,
+  "current_snapshot": 6172002698611476507,
+  "rows_hw3": 144330,
+  "rows_current": 144330,
+  "changed_medians": 5163,
+  "examples": [
+    {
+      "skills": [
+        "1с программирование"
+      ],
+      "salary_count": 10,
+      "before": null,
+      "after": 45675.0
+    },
+    {
+      "skills": [
+        "3d-моделей в blender"
+      ],
+      "salary_count": 11,
+      "before": null,
+      "after": 150000.0
+    },
+    {
+      "skills": [
+        "adobe photoshop"
+      ],
+      "salary_count": 21,
+      "before": null,
+      "after": 80000.0
+    },
+    {
+      "skills": [
+        "agile"
+      ],
+      "salary_count": 11,
+      "before": null,
+      "after": 160000.0
+    },
+    {
+      "skills": [
+        "agile project management"
+      ],
+      "salary_count": 13,
+      "before": null,
+      "after": 200000.0
+    },
+    {
+      "skills": [
+        "angularjs"
+      ],
+      "salary_count": 15,
+      "before": null,
+      "after": 110000.0
+    },
+    {
+      "skills": [
+        "atlassian jira"
+      ],
+      "salary_count": 25,
+      "before": null,
+      "after": 175000.0
+    },
+    {
+      "skills": [
+        "bitrix framework"
+      ],
+      "salary_count": 14,
+      "before": null,
+      "after": 140000.0
+    },
+    {
+      "skills": [
+        "bitrix24"
+      ],
+      "salary_count": 12,
+      "before": null,
+      "after": 112200.0
+    },
+    {
+      "skills": [
+        "codeception"
+      ],
+      "salary_count": 12,
+      "before": null,
+      "after": 167500.0
+    },
+    {
+      "skills": [
+        "codeigniter"
+      ],
+      "salary_count": 15,
+      "before": null,
+      "after": 104400.0
+    },
+    {
+      "skills": [
+        "ddd"
+      ],
+      "salary_count": 26,
+      "before": null,
+      "after": 250000.0
+    },
+    {
+      "skills": [
+        "docker-compose"
+      ],
+      "salary_count": 22,
+      "before": null,
+      "after": 122100.0
+    },
+    {
+      "skills": [
+        "figma"
+      ],
+      "salary_count": 10,
+      "before": null,
+      "after": 90000.0
+    },
+    {
+      "skills": [
+        "frontend"
+      ],
+      "salary_count": 25,
+      "before": null,
+      "after": 150000.0
+    }
+  ],
+  "previous_values_preserved": true
+}

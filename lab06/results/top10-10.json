@@ -1,0 +1,398 @@
+{
+  "1": [
+    {
+      "stack_size": 1,
+      "skills": [
+        "php"
+      ],
+      "vacancies": 4033,
+      "salary_count": 2365,
+      "salary_median": 140000.0,
+      "hw3_salary_count": 1999,
+      "hw3_salary_median": 145000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "mysql"
+      ],
+      "vacancies": 2263,
+      "salary_count": 1482,
+      "salary_median": 140000.0,
+      "hw3_salary_count": 1243,
+      "hw3_salary_median": 150000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "git"
+      ],
+      "vacancies": 1809,
+      "salary_count": 1133,
+      "salary_median": 139200.0,
+      "hw3_salary_count": 942,
+      "hw3_salary_median": 140000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "laravel"
+      ],
+      "vacancies": 1441,
+      "salary_count": 841,
+      "salary_median": 139200.0,
+      "hw3_salary_count": 713,
+      "hw3_salary_median": 140000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "javascript"
+      ],
+      "vacancies": 1202,
+      "salary_count": 825,
+      "salary_median": 120000.0,
+      "hw3_salary_count": 657,
+      "hw3_salary_median": 120000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "postgresql"
+      ],
+      "vacancies": 1030,
+      "salary_count": 567,
+      "salary_median": 170000.0,
+      "hw3_salary_count": 497,
+      "hw3_salary_median": 175000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "docker"
+      ],
+      "vacancies": 964,
+      "salary_count": 570,
+      "salary_median": 175000.0,
+      "hw3_salary_count": 497,
+      "hw3_salary_median": 180000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "symfony"
+      ],
+      "vacancies": 919,
+      "salary_count": 417,
+      "salary_median": 180000.0,
+      "hw3_salary_count": 359,
+      "hw3_salary_median": 180000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "html"
+      ],
+      "vacancies": 908,
+      "salary_count": 663,
+      "salary_median": 100000.0,
+      "hw3_salary_count": 539,
+      "hw3_salary_median": 105000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 1,
+      "skills": [
+        "sql"
+      ],
+      "vacancies": 861,
+      "salary_count": 505,
+      "salary_median": 130000.0,
+      "hw3_salary_count": 427,
+      "hw3_salary_median": 135000.0,
+      "min_salary_count": 10
+    }
+  ],
+  "2": [
+    {
+      "stack_size": 2,
+      "skills": [
+        "mysql",
+        "php"
+      ],
+      "vacancies": 2096,
+      "salary_count": 1376,
+      "salary_median": 140000.0,
+      "hw3_salary_count": 1153,
+      "hw3_salary_median": 145000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "git",
+        "php"
+      ],
+      "vacancies": 1686,
+      "salary_count": 1063,
+      "salary_median": 140000.0,
+      "hw3_salary_count": 882,
+      "hw3_salary_median": 140000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "laravel",
+        "php"
+      ],
+      "vacancies": 1342,
+      "salary_count": 776,
+      "salary_median": 139200.0,
+      "hw3_salary_count": 657,
+      "hw3_salary_median": 140000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "git",
+        "mysql"
+      ],
+      "vacancies": 1116,
+      "salary_count": 729,
+      "salary_median": 135000.0,
+      "hw3_salary_count": 586,
+      "hw3_salary_median": 135000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "javascript",
+        "php"
+      ],
+      "vacancies": 1103,
+      "salary_count": 759,
+      "salary_median": 117450.0,
+      "hw3_salary_count": 601,
+      "hw3_salary_median": 120000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "php",
+        "postgresql"
+      ],
+      "vacancies": 975,
+      "salary_count": 534,
+      "salary_median": 170000.0,
+      "hw3_salary_count": 471,
+      "hw3_salary_median": 180000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "docker",
+        "php"
+      ],
+      "vacancies": 907,
+      "salary_count": 536,
+      "salary_median": 175000.0,
+      "hw3_salary_count": 467,
+      "hw3_salary_median": 180000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "php",
+        "symfony"
+      ],
+      "vacancies": 872,
+      "salary_count": 391,
+      "salary_median": 180000.0,
+      "hw3_salary_count": 337,
+      "hw3_salary_median": 180000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "html",
+        "php"
+      ],
+      "vacancies": 839,
+      "salary_count": 609,
+      "salary_median": 100000.0,
+      "hw3_salary_count": 489,
+      "hw3_salary_median": 102500.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 2,
+      "skills": [
+        "php",
+        "sql"
+      ],
+      "vacancies": 800,
+      "salary_count": 467,
+      "salary_median": 130500.0,
+      "hw3_salary_count": 392,
+      "hw3_salary_median": 137500.0,
+      "min_salary_count": 10
+    }
+  ],
+  "3": [
+    {
+      "stack_size": 3,
+      "skills": [
+        "git",
+        "mysql",
+        "php"
+      ],
+      "vacancies": 1030,
+      "salary_count": 676,
+      "salary_median": 132750.0,
+      "hw3_salary_count": 540,
+      "hw3_salary_median": 135000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "javascript",
+        "mysql",
+        "php"
+      ],
+      "vacancies": 719,
+      "salary_count": 529,
+      "salary_median": 120000.0,
+      "hw3_salary_count": 417,
+      "hw3_salary_median": 120000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "laravel",
+        "mysql",
+        "php"
+      ],
+      "vacancies": 696,
+      "salary_count": 443,
+      "salary_median": 130500.0,
+      "hw3_salary_count": 368,
+      "hw3_salary_median": 135000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "git",
+        "laravel",
+        "php"
+      ],
+      "vacancies": 641,
+      "salary_count": 407,
+      "salary_median": 135000.0,
+      "hw3_salary_count": 336,
+      "hw3_salary_median": 135000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "html",
+        "mysql",
+        "php"
+      ],
+      "vacancies": 546,
+      "salary_count": 416,
+      "salary_median": 103450.0,
+      "hw3_salary_count": 339,
+      "hw3_salary_median": 105000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "git",
+        "javascript",
+        "php"
+      ],
+      "vacancies": 535,
+      "salary_count": 384,
+      "salary_median": 125575.0,
+      "hw3_salary_count": 284,
+      "hw3_salary_median": 125000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "html",
+        "javascript",
+        "php"
+      ],
+      "vacancies": 528,
+      "salary_count": 394,
+      "salary_median": 100000.0,
+      "hw3_salary_count": 310,
+      "hw3_salary_median": 100000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "css",
+        "html",
+        "php"
+      ],
+      "vacancies": 495,
+      "salary_count": 350,
+      "salary_median": 95700.0,
+      "hw3_salary_count": 282,
+      "hw3_salary_median": 100000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "git",
+        "php",
+        "ооп"
+      ],
+      "vacancies": 481,
+      "salary_count": 294,
+      "salary_median": 125000.0,
+      "hw3_salary_count": 252,
+      "hw3_salary_median": 127000.0,
+      "min_salary_count": 10
+    },
+    {
+      "stack_size": 3,
+      "skills": [
+        "docker",
+        "mysql",
+        "php"
+      ],
+      "vacancies": 463,
+      "salary_count": 306,
+      "salary_median": 175000.0,
+      "hw3_salary_count": 257,
+      "hw3_salary_median": 180000.0,
+      "min_salary_count": 10
+    }
+  ]
+}

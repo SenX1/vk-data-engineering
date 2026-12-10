@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-12-10",
+  "source_rows": 229388,
+  "php_rows": 5381,
+  "quality": {
+    "with_skills": 4379,
+    "non_ruble_salary": 2318,
+    "without_skills": 1002,
+    "net_salary_available": 3060,
+    "gross_converted": 534,
+    "salary_outside_range": 3,
+    "duplicate_vacancy_id_rows": 0
+  },
+  "publication_months": {
+    "2023-12": 371,
+    "2024-01": 332,
+    "2024-02": 689,
+    "2024-03": 830,
+    "2024-04": 263,
+    "2024-05": 407,
+    "2024-06": 345,
+    "2024-07": 526,
+    "2024-08": 897,
+    "2024-09": 721
+  },
+  "currencies": {
+    "missing": 2177,
+    "USD": 113,
+    "RUR": 3063,
+    "UZS": 1,
+    "BYR": 3,
+    "EUR": 19,
+    "KZT": 5
+  },
+  "old_salary_rows": 2529,
+  "new_salary_rows": 3060,
+  "old_overall_median": 150000.0,
+  "new_overall_median": 140000.0,
+  "by_size": {
+    "1": {
+      "unique": 953,
+      "occurrences": 31831,
+      "medians_30": 78,
+      "medians_10": 153,
+      "hw3_medians_30": 67,
+      "changed_medians_due_to_conversion": 48
+    },
+    "2": {
+      "unique": 15915,
+      "occurrences": 135356,
+      "medians_30": 477,
+      "medians_10": 1464,
+      "hw3_medians_30": 387,
+      "changed_medians_due_to_conversion": 303
+    },
+    "3": {
+      "unique": 127462,
+      "occurrences": 472067,
+      "medians_30": 1051,
+      "medians_10": 5152,
+      "hw3_medians_30": 801,
+      "changed_medians_due_to_conversion": 684
+    }
+  },
+  "hw3_frequency_verification": {
+    "1": {
+      "compared_keys": 953,
+      "differences": 0
+    },
+    "2": {
+      "compared_keys": 15915,
+      "differences": 0
+    },
+    "3": {
+      "compared_keys": 127462,
+      "differences": 0
+    }
+  },
+  "gold_verification": []
+}
