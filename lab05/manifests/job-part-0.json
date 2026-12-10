@@ -1,0 +1,64 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "pairs-part-0",
+    "namespace": "vkedu"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 240,
+    "template": {
+      "metadata": {
+        "labels": {
+          "experiment": "pairs-part-0"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "nodeSelector": {
+          "lab": "vkedu-worker"
+        },
+        "containers": [
+          {
+            "name": "pairs",
+            "image": "vkedu-pairs:lab05",
+            "imagePullPolicy": "Never",
+            "command": [
+              "python",
+              "pairs.py",
+              "count",
+              "--input-key",
+              "php/lab05/input/part-0.csv",
+              "--output-key",
+              "php/lab05/partial/part-0.csv"
+            ],
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "s3-credentials"
+                }
+              }
+            ],
+            "env": [
+              {
+                "name": "S3_ENDPOINT",
+                "value": "http://rustfs:9000"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "16Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "96Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

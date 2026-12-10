@@ -1,0 +1,22 @@
+[
+  {
+    "file": "part-0.csv",
+    "rows": 57347,
+    "bytes": 211924757
+  },
+  {
+    "file": "part-1.csv",
+    "rows": 57347,
+    "bytes": 211842147
+  },
+  {
+    "file": "part-2.csv",
+    "rows": 57347,
+    "bytes": 211924078
+  },
+  {
+    "file": "part-3.csv",
+    "rows": 57347,
+    "bytes": 212158460
+  }
+]

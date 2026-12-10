@@ -1,0 +1,90 @@
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\namespace.yaml
+namespace/vkedu created
+$ kubectl --kubeconfig .kubeconfig apply -f -
+secret/s3-credentials created
+$ kubectl --kubeconfig .kubeconfig get nodes -o wide
+NAME                  STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                       CONTAINER-RUNTIME
+vkedu-control-plane   Ready    control-plane   56s   v1.34.11   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   5.15.167.4-microsoft-standard-WSL2   containerd://2.3.4
+vkedu-worker          Ready    <none>          47s   v1.34.11   172.21.0.3    <none>        Debian GNU/Linux 13 (trixie)   5.15.167.4-microsoft-standard-WSL2   containerd://2.3.4
+$ kubectl --kubeconfig .kubeconfig describe node vkedu-worker
+Name:               vkedu-worker
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=vkedu-worker
+                    kubernetes.io/os=linux
+                    lab=vkedu-worker
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Tue, 01 Dec 2026 20:59:02 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  vkedu-worker
+  AcquireTime:     <unset>
+  RenewTime:       Tue, 01 Dec 2026 20:59:42 +0300
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Tue, 01 Dec 2026 20:59:15 +0300   Tue, 01 Dec 2026 20:59:02 +0300   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Tue, 01 Dec 2026 20:59:15 +0300   Tue, 01 Dec 2026 20:59:02 +0300   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Tue, 01 Dec 2026 20:59:15 +0300   Tue, 01 Dec 2026 20:59:02 +0300   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Tue, 01 Dec 2026 20:59:15 +0300   Tue, 01 Dec 2026 20:59:15 +0300   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.21.0.3
+  Hostname:    vkedu-worker
+Capacity:
+  cpu:                16
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7983444Ki
+  pods:               110
+Allocatable:
+  cpu:                2
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7983444Ki
+  pods:               110
+System Info:
+  Machine ID:                 6cdad629758a416b9b553df27c3d1d00
+  System UUID:                6cdad629758a416b9b553df27c3d1d00
+  Boot ID:                    c411c9ff-2767-4dfd-95de-e6a53275bac5
+  Kernel Version:             5.15.167.4-microsoft-standard-WSL2
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.34.11
+  Kube-Proxy Version:         
+PodCIDR:                      10.244.1.0/24
+PodCIDRs:                     10.244.1.0/24
+ProviderID:                   kind://docker/vkedu/vkedu-worker
+Non-terminated Pods:          (2 in total)
+  Namespace                   Name                CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                ------------  ----------  ---------------  -------------  ---
+  kube-system                 kindnet-g5knd       100m (5%)     0 (0%)      50Mi (0%)        0 (0%)         47s
+  kube-system                 kube-proxy-8cn9h    0 (0%)        0 (0%)      0 (0%)           0 (0%)         47s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                100m (5%)  0 (0%)
+  memory             50Mi (0%)  0 (0%)
+  ephemeral-storage  0 (0%)     0 (0%)
+  hugepages-1Gi      0 (0%)     0 (0%)
+  hugepages-2Mi      0 (0%)     0 (0%)
+Events:
+  Type     Reason                   Age                From             Message
+  ----     ------                   ----               ----             -------
+  Normal   Starting                 44s                kube-proxy       
+  Normal   Starting                 47s                kubelet          Starting kubelet.
+  Warning  CgroupV1                 47s                kubelet          cgroup v1 support is in maintenance mode, please migrate to cgroup v2
+  Normal   NodeHasSufficientMemory  47s (x3 over 47s)  kubelet          Node vkedu-worker status is now: NodeHasSufficientMemory
+  Normal   NodeHasNoDiskPressure    47s (x3 over 47s)  kubelet          Node vkedu-worker status is now: NodeHasNoDiskPressure
+  Normal   NodeHasSufficientPID     47s (x3 over 47s)  kubelet          Node vkedu-worker status is now: NodeHasSufficientPID
+  Normal   NodeAllocatableEnforced  47s                kubelet          Updated Node Allocatable limit across pods
+  Normal   RegisteredNode           44s                node-controller  Node vkedu-worker event: Registered Node vkedu-worker in Controller
+  Normal   NodeReady                34s                kubelet          Node vkedu-worker status is now: NodeReady

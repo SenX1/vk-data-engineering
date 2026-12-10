@@ -1,0 +1,3364 @@
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\cpu-reservation.json
+pod/cpu-reservation created
+$ kubectl --kubeconfig .kubeconfig wait pod/cpu-reservation -n vkedu --for=condition=Ready --timeout=90s
+pod/cpu-reservation condition met
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\job-waiting.json
+job.batch/pairs-waiting created
+$ kubectl --kubeconfig .kubeconfig describe pod pairs-waiting-n9277 -n vkedu
+Name:             pairs-waiting-n9277
+Namespace:        vkedu
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           batch.kubernetes.io/controller-uid=59cfcfbb-a91d-47c3-87a8-f68eff48b09e
+                  batch.kubernetes.io/job-name=pairs-waiting
+                  controller-uid=59cfcfbb-a91d-47c3-87a8-f68eff48b09e
+                  experiment=pairs-waiting
+                  job-name=pairs-waiting
+Annotations:      <none>
+Status:           Pending
+IP:               
+IPs:              <none>
+Controlled By:    Job/pairs-waiting
+Containers:
+  pairs:
+    Image:      vkedu-pairs:lab05
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      pairs.py
+      count
+      --input-key
+      php/it_vacancies_2024.csv
+      --output-key
+      php/lab05/pairs-waiting.csv
+    Limits:
+      cpu:     1
+      memory:  96Mi
+    Requests:
+      cpu:     1
+      memory:  16Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://rustfs:9000
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-ww2kv (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  kube-api-access-ww2kv:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              lab=vkedu-worker
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  1s    default-scheduler  0/2 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+$ kubectl --kubeconfig .kubeconfig delete pod cpu-reservation -n vkedu
+pod "cpu-reservation" deleted from vkedu namespace
+$ kubectl --kubeconfig .kubeconfig get pod pairs-waiting-n9277 -n vkedu -o wide
+NAME                  READY   STATUS      RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+pairs-waiting-n9277   0/1     Completed   0          19s   10.244.1.15   vkedu-worker   <none>           <none>
+$ kubectl --kubeconfig .kubeconfig logs job/pairs-waiting -n vkedu
+{"status": "started", "mode": "count"}
+{
+  "read_rows": 229388,
+  "selected_rows": 5381,
+  "bucket": "hh-lake",
+  "input_key": "php/it_vacancies_2024.csv",
+  "output_key": "php/lab05/pairs-waiting.csv",
+  "unique_pairs": 15915,
+  "pair_occurrences": 135356,
+  "seconds": 12.115,
+  "peak_rss_bytes": 58179584,
+  "cgroup_peak_bytes": 48701440,
+  "top_10": [
+    {
+      "skill1": "mysql",
+      "skill2": "php",
+      "vacancies": 2096
+    },
+    {
+      "skill1": "git",
+      "skill2": "php",
+      "vacancies": 1686
+    },
+    {
+      "skill1": "laravel",
+      "skill2": "php",
+      "vacancies": 1342
+    },
+    {
+      "skill1": "git",
+      "skill2": "mysql",
+      "vacancies": 1116
+    },
+    {
+      "skill1": "javascript",
+      "skill2": "php",
+      "vacancies": 1103
+    },
+    {
+      "skill1": "php",
+      "skill2": "postgresql",
+      "vacancies": 975
+    },
+    {
+      "skill1": "docker",
+      "skill2": "php",
+      "vacancies": 907
+    },
+    {
+      "skill1": "php",
+      "skill2": "symfony",
+      "vacancies": 872
+    },
+    {
+      "skill1": "html",
+      "skill2": "php",
+      "vacancies": 839
+    },
+    {
+      "skill1": "php",
+      "skill2": "sql",
+      "vacancies": 800
+    }
+  ]
+}
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\priorities.yaml
+priorityclass.scheduling.k8s.io/vkedu-low created
+priorityclass.scheduling.k8s.io/vkedu-high created
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\priority-low.json
+pod/priority-low created
+$ kubectl --kubeconfig .kubeconfig wait pod/priority-low -n vkedu --for=condition=Ready --timeout=90s
+pod/priority-low condition met
+$ kubectl --kubeconfig .kubeconfig get pod priority-low -n vkedu -o json
+{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"name\":\"priority-low\",\"namespace\":\"vkedu\"},\"spec\":{\"containers\":[{\"command\":[\"python\",\"-c\",\"import time; time.sleep(600)\"],\"image\":\"vkedu-pairs:lab05\",\"imagePullPolicy\":\"Never\",\"name\":\"reservation\",\"resources\":{\"limits\":{\"cpu\":\"1500m\",\"memory\":\"64Mi\"},\"requests\":{\"cpu\":\"1500m\",\"memory\":\"32Mi\"}}}],\"nodeSelector\":{\"lab\":\"vkedu-worker\"},\"priorityClassName\":\"vkedu-low\",\"restartPolicy\":\"Never\",\"terminationGracePeriodSeconds\":0}}\n"
+        },
+        "creationTimestamp": "2026-12-01T18:06:03Z",
+        "generation": 1,
+        "name": "priority-low",
+        "namespace": "vkedu",
+        "resourceVersion": "1401",
+        "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+    },
+    "spec": {
+        "containers": [
+            {
+                "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(600)"
+                ],
+                "image": "vkedu-pairs:lab05",
+                "imagePullPolicy": "Never",
+                "name": "reservation",
+                "resources": {
+                    "limits": {
+                        "cpu": "1500m",
+                        "memory": "64Mi"
+                    },
+                    "requests": {
+                        "cpu": "1500m",
+                        "memory": "32Mi"
+                    }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                    {
+                        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                        "name": "kube-api-access-5z2bl",
+                        "readOnly": true
+                    }
+                ]
+            }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "vkedu-worker",
+        "nodeSelector": {
+            "lab": "vkedu-worker"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 1000,
+        "priorityClassName": "vkedu-low",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 0,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ],
+        "volumes": [
+            {
+                "name": "kube-api-access-5z2bl",
+                "projected": {
+                    "defaultMode": 420,
+                    "sources": [
+                        {
+                            "serviceAccountToken": {
+                                "expirationSeconds": 3607,
+                                "path": "token"
+                            }
+                        },
+                        {
+                            "configMap": {
+                                "items": [
+                                    {
+                                        "key": "ca.crt",
+                                        "path": "ca.crt"
+                                    }
+                                ],
+                                "name": "kube-root-ca.crt"
+                            }
+                        },
+                        {
+                            "downwardAPI": {
+                                "items": [
+                                    {
+                                        "fieldRef": {
+                                            "apiVersion": "v1",
+                                            "fieldPath": "metadata.namespace"
+                                        },
+                                        "path": "namespace"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-01T18:06:04Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-01T18:06:03Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Initialized"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-01T18:06:04Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Ready"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-01T18:06:04Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "ContainersReady"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-01T18:06:03Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodScheduled"
+            }
+        ],
+        "containerStatuses": [
+            {
+                "allocatedResources": {
+                    "cpu": "1500m",
+                    "memory": "32Mi"
+                },
+                "containerID": "containerd://32d57ea9ce987c2d49292c9f68a1a4fa8960c8af167103969e7a74103b0ce60d",
+                "image": "docker.io/library/vkedu-pairs:lab05",
+                "imageID": "docker.io/library/import-2026-12-01@sha256:82919700b3474e29113eb19f73a81ee98f6669e98b23a2be898be05ddbeab431",
+                "lastState": {},
+                "name": "reservation",
+                "ready": true,
+                "resources": {
+                    "limits": {
+                        "cpu": "1500m",
+                        "memory": "64Mi"
+                    },
+                    "requests": {
+                        "cpu": "1500m",
+                        "memory": "32Mi"
+                    }
+                },
+                "restartCount": 0,
+                "started": true,
+                "state": {
+                    "running": {
+                        "startedAt": "2026-12-01T18:06:03Z"
+                    }
+                },
+                "user": {
+                    "linux": {
+                        "gid": 0,
+                        "supplementalGroups": [
+                            0
+                        ],
+                        "uid": 0
+                    }
+                },
+                "volumeMounts": [
+                    {
+                        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                        "name": "kube-api-access-5z2bl",
+                        "readOnly": true,
+                        "recursiveReadOnly": "Disabled"
+                    }
+                ]
+            }
+        ],
+        "hostIP": "172.21.0.3",
+        "hostIPs": [
+            {
+                "ip": "172.21.0.3"
+            }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.1.16",
+        "podIPs": [
+            {
+                "ip": "10.244.1.16"
+            }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-12-01T18:06:03Z"
+    }
+}
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\job-priority-high.json
+job.batch/pairs-priority-high created
+$ kubectl --kubeconfig .kubeconfig get pod pairs-priority-high-ftlsh -n vkedu -o wide
+NAME                        READY   STATUS      RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+pairs-priority-high-ftlsh   0/1     Completed   0          16s   10.244.1.17   vkedu-worker   <none>           <none>
+$ kubectl --kubeconfig .kubeconfig logs job/pairs-priority-high -n vkedu
+{"status": "started", "mode": "count"}
+{
+  "read_rows": 229388,
+  "selected_rows": 5381,
+  "bucket": "hh-lake",
+  "input_key": "php/it_vacancies_2024.csv",
+  "output_key": "php/lab05/pairs-priority-high.csv",
+  "unique_pairs": 15915,
+  "pair_occurrences": 135356,
+  "seconds": 12.515,
+  "peak_rss_bytes": 58109952,
+  "cgroup_peak_bytes": 48697344,
+  "top_10": [
+    {
+      "skill1": "mysql",
+      "skill2": "php",
+      "vacancies": 2096
+    },
+    {
+      "skill1": "git",
+      "skill2": "php",
+      "vacancies": 1686
+    },
+    {
+      "skill1": "laravel",
+      "skill2": "php",
+      "vacancies": 1342
+    },
+    {
+      "skill1": "git",
+      "skill2": "mysql",
+      "vacancies": 1116
+    },
+    {
+      "skill1": "javascript",
+      "skill2": "php",
+      "vacancies": 1103
+    },
+    {
+      "skill1": "php",
+      "skill2": "postgresql",
+      "vacancies": 975
+    },
+    {
+      "skill1": "docker",
+      "skill2": "php",
+      "vacancies": 907
+    },
+    {
+      "skill1": "php",
+      "skill2": "symfony",
+      "vacancies": 872
+    },
+    {
+      "skill1": "html",
+      "skill2": "php",
+      "vacancies": 839
+    },
+    {
+      "skill1": "php",
+      "skill2": "sql",
+      "vacancies": 800
+    }
+  ]
+}
+$ kubectl --kubeconfig .kubeconfig get events -n vkedu -o json
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:37Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "cpu-reservation",
+                "namespace": "vkedu",
+                "resourceVersion": "1324",
+                "uid": "89d5469c-9e9b-4dc0-9794-c4a14c4929cd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:37Z",
+            "message": "Successfully assigned vkedu/cpu-reservation to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:37Z",
+                "name": "cpu-reservation.18ed33659e2c1457",
+                "namespace": "vkedu",
+                "resourceVersion": "1326",
+                "uid": "9c8a8507-bd6e-4249-adf5-613e0a0feb96"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "cpu-reservation",
+                "namespace": "vkedu",
+                "resourceVersion": "1325",
+                "uid": "89d5469c-9e9b-4dc0-9794-c4a14c4929cd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:38Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:38Z",
+                "name": "cpu-reservation.18ed3365bb60d2d8",
+                "namespace": "vkedu",
+                "resourceVersion": "1328",
+                "uid": "26d422e6-c695-4a44-90ab-25c4a1e773d6"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "cpu-reservation",
+                "namespace": "vkedu",
+                "resourceVersion": "1325",
+                "uid": "89d5469c-9e9b-4dc0-9794-c4a14c4929cd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:38Z",
+            "message": "Created container: reservation",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:38Z",
+                "name": "cpu-reservation.18ed3365be5202a3",
+                "namespace": "vkedu",
+                "resourceVersion": "1329",
+                "uid": "7877bcb1-371f-40d5-9c60-1007d5593af0"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "cpu-reservation",
+                "namespace": "vkedu",
+                "resourceVersion": "1325",
+                "uid": "89d5469c-9e9b-4dc0-9794-c4a14c4929cd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:38Z",
+            "message": "Started container reservation",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:38Z",
+                "name": "cpu-reservation.18ed3365c23a913b",
+                "namespace": "vkedu",
+                "resourceVersion": "1330",
+                "uid": "c2c34745-2a87-4b23-9f56-67b8ceede983"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "cpu-reservation",
+                "namespace": "vkedu",
+                "resourceVersion": "1325",
+                "uid": "89d5469c-9e9b-4dc0-9794-c4a14c4929cd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:41Z",
+            "message": "Stopping container reservation",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:41Z",
+                "name": "cpu-reservation.18ed3366635d83dd",
+                "namespace": "vkedu",
+                "resourceVersion": "1342",
+                "uid": "94a85887-bea3-4fe0-b033-a342cd5534a9"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:37Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-fitted-mxnpd",
+                "namespace": "vkedu",
+                "resourceVersion": "939",
+                "uid": "7b14e19d-33c5-489c-9a01-eedc39bfd32f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:37Z",
+            "message": "Successfully assigned vkedu/pairs-fitted-mxnpd to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:37Z",
+                "name": "pairs-fitted-mxnpd.18ed333bb7fb10a6",
+                "namespace": "vkedu",
+                "resourceVersion": "941",
+                "uid": "ddb75782-5914-42e4-87c8-98011364e2f6"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-fitted-mxnpd",
+                "namespace": "vkedu",
+                "resourceVersion": "940",
+                "uid": "7b14e19d-33c5-489c-9a01-eedc39bfd32f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:38Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:38Z",
+                "name": "pairs-fitted-mxnpd.18ed333bf1b8a8c5",
+                "namespace": "vkedu",
+                "resourceVersion": "948",
+                "uid": "a8ae7bad-415b-4fb6-b2d7-c10e29e4c018"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:39Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-fitted-mxnpd",
+                "namespace": "vkedu",
+                "resourceVersion": "940",
+                "uid": "7b14e19d-33c5-489c-9a01-eedc39bfd32f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:39Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:39Z",
+                "name": "pairs-fitted-mxnpd.18ed333bf6b2b725",
+                "namespace": "vkedu",
+                "resourceVersion": "949",
+                "uid": "286c8288-5f87-4140-8e9e-7051b50b1831"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:39Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-fitted-mxnpd",
+                "namespace": "vkedu",
+                "resourceVersion": "940",
+                "uid": "7b14e19d-33c5-489c-9a01-eedc39bfd32f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:39Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:39Z",
+                "name": "pairs-fitted-mxnpd.18ed333c10439f7e",
+                "namespace": "vkedu",
+                "resourceVersion": "950",
+                "uid": "7e03493d-0fbf-4129-8122-809e04b8f02b"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:37Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-fitted",
+                "namespace": "vkedu",
+                "resourceVersion": "938",
+                "uid": "6f3c123d-2133-40df-b609-953b5da5d1c2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:37Z",
+            "message": "Created pod: pairs-fitted-mxnpd",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:37Z",
+                "name": "pairs-fitted.18ed333bb9577100",
+                "namespace": "vkedu",
+                "resourceVersion": "942",
+                "uid": "82c06be5-56ca-4a2b-ba8c-0c4377c070a3"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:03:35Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-fitted",
+                "namespace": "vkedu",
+                "resourceVersion": "1035",
+                "uid": "6f3c123d-2133-40df-b609-953b5da5d1c2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:03:35Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:03:35Z",
+                "name": "pairs-fitted.18ed33490594194a",
+                "namespace": "vkedu",
+                "resourceVersion": "1038",
+                "uid": "4f1ea28f-3e73-4238-b8fa-2a5141f377fb"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:20Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-merge-hxzmd",
+                "namespace": "vkedu",
+                "resourceVersion": "1281",
+                "uid": "f1c100d2-cd49-43bd-9bd3-222ece4e878a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:20Z",
+            "message": "Successfully assigned vkedu/pairs-merge-hxzmd to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:20Z",
+                "name": "pairs-merge-hxzmd.18ed33619f4e7b89",
+                "namespace": "vkedu",
+                "resourceVersion": "1285",
+                "uid": "9066d22c-c9b7-4bf9-b306-9489c0d58424"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:21Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-merge-hxzmd",
+                "namespace": "vkedu",
+                "resourceVersion": "1282",
+                "uid": "f1c100d2-cd49-43bd-9bd3-222ece4e878a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:21Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:21Z",
+                "name": "pairs-merge-hxzmd.18ed3361bebaf7eb",
+                "namespace": "vkedu",
+                "resourceVersion": "1288",
+                "uid": "d21b1bca-3bc3-40ff-ba7b-4da108be52ad"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:21Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-merge-hxzmd",
+                "namespace": "vkedu",
+                "resourceVersion": "1282",
+                "uid": "f1c100d2-cd49-43bd-9bd3-222ece4e878a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:21Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:21Z",
+                "name": "pairs-merge-hxzmd.18ed3361c0248e52",
+                "namespace": "vkedu",
+                "resourceVersion": "1290",
+                "uid": "796fd6a0-2211-454f-915f-09e9c0c15847"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:21Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-merge-hxzmd",
+                "namespace": "vkedu",
+                "resourceVersion": "1282",
+                "uid": "f1c100d2-cd49-43bd-9bd3-222ece4e878a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:21Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:21Z",
+                "name": "pairs-merge-hxzmd.18ed3361c438151e",
+                "namespace": "vkedu",
+                "resourceVersion": "1291",
+                "uid": "e156b8c1-a98c-4b99-a82b-56dbffba7b97"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:20Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-merge",
+                "namespace": "vkedu",
+                "resourceVersion": "1280",
+                "uid": "e30b700d-1fe1-44c7-ae40-801adbbca7fb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:20Z",
+            "message": "Created pod: pairs-merge-hxzmd",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:20Z",
+                "name": "pairs-merge.18ed33619f112c86",
+                "namespace": "vkedu",
+                "resourceVersion": "1283",
+                "uid": "bd5081fa-e303-4d63-8c82-7bfc64651b5d"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:25Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-merge",
+                "namespace": "vkedu",
+                "resourceVersion": "1303",
+                "uid": "e30b700d-1fe1-44c7-ae40-801adbbca7fb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:25Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:25Z",
+                "name": "pairs-merge.18ed3362b23cea7a",
+                "namespace": "vkedu",
+                "resourceVersion": "1307",
+                "uid": "3ea8c3b9-75f7-4844-aae9-8a54e29e4fe4"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:47Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-oom-hnkgr",
+                "namespace": "vkedu",
+                "resourceVersion": "783",
+                "uid": "88675fdb-53b4-4f3a-9154-98ad7516d45c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:47Z",
+            "message": "Successfully assigned vkedu/pairs-oom-hnkgr to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:47Z",
+                "name": "pairs-oom-hnkgr.18ed333005d3332f",
+                "namespace": "vkedu",
+                "resourceVersion": "787",
+                "uid": "c1ffbfda-820f-4df0-91a9-9e20e887bbbc"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-oom-hnkgr",
+                "namespace": "vkedu",
+                "resourceVersion": "784",
+                "uid": "88675fdb-53b4-4f3a-9154-98ad7516d45c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:48Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:48Z",
+                "name": "pairs-oom-hnkgr.18ed333022fb5a8b",
+                "namespace": "vkedu",
+                "resourceVersion": "790",
+                "uid": "776941ae-1889-49ef-adfc-585b06e04147"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-oom-hnkgr",
+                "namespace": "vkedu",
+                "resourceVersion": "784",
+                "uid": "88675fdb-53b4-4f3a-9154-98ad7516d45c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:48Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:48Z",
+                "name": "pairs-oom-hnkgr.18ed333025d27890",
+                "namespace": "vkedu",
+                "resourceVersion": "791",
+                "uid": "ab508095-0246-40f6-a0a6-1a3e7b31d2c0"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-oom-hnkgr",
+                "namespace": "vkedu",
+                "resourceVersion": "784",
+                "uid": "88675fdb-53b4-4f3a-9154-98ad7516d45c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:48Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:48Z",
+                "name": "pairs-oom-hnkgr.18ed33302970a8eb",
+                "namespace": "vkedu",
+                "resourceVersion": "793",
+                "uid": "8b7e3f40-9904-4cd9-8de3-87f4478f4484"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:00:13Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-oom-jpbpq",
+                "namespace": "vkedu",
+                "resourceVersion": "630",
+                "uid": "669db1ac-6483-4e1c-892f-898bf2dbcf43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:00:13Z",
+            "message": "Successfully assigned vkedu/pairs-oom-jpbpq to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:00:13Z",
+                "name": "pairs-oom-jpbpq.18ed331a31edf1e9",
+                "namespace": "vkedu",
+                "resourceVersion": "635",
+                "uid": "e10bc50d-1fb4-4cad-be72-a60388b304c6"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:00:14Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-oom-jpbpq",
+                "namespace": "vkedu",
+                "resourceVersion": "633",
+                "uid": "669db1ac-6483-4e1c-892f-898bf2dbcf43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:00:14Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:00:14Z",
+                "name": "pairs-oom-jpbpq.18ed331a592ba0a8",
+                "namespace": "vkedu",
+                "resourceVersion": "637",
+                "uid": "83f51292-048d-476c-ac60-be248efcd7ec"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:00:14Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-oom-jpbpq",
+                "namespace": "vkedu",
+                "resourceVersion": "633",
+                "uid": "669db1ac-6483-4e1c-892f-898bf2dbcf43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:00:14Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:00:14Z",
+                "name": "pairs-oom-jpbpq.18ed331a5c1cf205",
+                "namespace": "vkedu",
+                "resourceVersion": "638",
+                "uid": "d5ced518-be38-4bf4-a515-f830d5c7ddfb"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:00:14Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-oom-jpbpq",
+                "namespace": "vkedu",
+                "resourceVersion": "633",
+                "uid": "669db1ac-6483-4e1c-892f-898bf2dbcf43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:00:14Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:00:14Z",
+                "name": "pairs-oom-jpbpq.18ed331a60b63b0b",
+                "namespace": "vkedu",
+                "resourceVersion": "640",
+                "uid": "a07ad1f3-0837-4929-9133-346180e610b7"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:00:13Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-oom",
+                "namespace": "vkedu",
+                "resourceVersion": "629",
+                "uid": "f651723d-6946-45f1-967a-5d18090ba378"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:00:13Z",
+            "message": "Created pod: pairs-oom-jpbpq",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:00:13Z",
+                "name": "pairs-oom.18ed331a313aebec",
+                "namespace": "vkedu",
+                "resourceVersion": "634",
+                "uid": "36800e1c-a54e-49c4-97db-0ad7196cb7c3"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:00:18Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-oom",
+                "namespace": "vkedu",
+                "resourceVersion": "651",
+                "uid": "f651723d-6946-45f1-967a-5d18090ba378"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:00:18Z",
+            "message": "Job has reached the specified backoff limit",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:00:18Z",
+                "name": "pairs-oom.18ed331b3e80bafb",
+                "namespace": "vkedu",
+                "resourceVersion": "654",
+                "uid": "07e4a2dd-9df0-4700-bea3-78531b5317c3"
+            },
+            "reason": "BackoffLimitExceeded",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:47Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-oom",
+                "namespace": "vkedu",
+                "resourceVersion": "782",
+                "uid": "2d854f41-45df-4e71-bedc-8c2536f1cc9d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:47Z",
+            "message": "Created pod: pairs-oom-hnkgr",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:47Z",
+                "name": "pairs-oom.18ed33300520dacc",
+                "namespace": "vkedu",
+                "resourceVersion": "786",
+                "uid": "b3a8a22a-aded-49e8-a699-5fae9f4644c9"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:51Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-oom",
+                "namespace": "vkedu",
+                "resourceVersion": "802",
+                "uid": "2d854f41-45df-4e71-bedc-8c2536f1cc9d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:51Z",
+            "message": "Job has reached the specified backoff limit",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:51Z",
+                "name": "pairs-oom.18ed3330fa90392a",
+                "namespace": "vkedu",
+                "resourceVersion": "805",
+                "uid": "269dfb33-c9e7-44c7-8e5d-815cd6e77668"
+            },
+            "reason": "BackoffLimitExceeded",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:01Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-part-0-tkswq",
+                "namespace": "vkedu",
+                "resourceVersion": "1180",
+                "uid": "ceeeab00-3a0f-4d20-87d0-886046fbb0ea"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:01Z",
+            "message": "Successfully assigned vkedu/pairs-part-0-tkswq to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:01Z",
+                "name": "pairs-part-0-tkswq.18ed335d2f637518",
+                "namespace": "vkedu",
+                "resourceVersion": "1184",
+                "uid": "8deccac8-e81c-454e-9d51-59c889bb42ed"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-0-tkswq",
+                "namespace": "vkedu",
+                "resourceVersion": "1182",
+                "uid": "ceeeab00-3a0f-4d20-87d0-886046fbb0ea"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-0-tkswq.18ed335d4a336825",
+                "namespace": "vkedu",
+                "resourceVersion": "1186",
+                "uid": "3f8fe642-9e51-4a91-9ab1-b82c9cdc1df1"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-0-tkswq",
+                "namespace": "vkedu",
+                "resourceVersion": "1182",
+                "uid": "ceeeab00-3a0f-4d20-87d0-886046fbb0ea"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-0-tkswq.18ed335d4bf2da6a",
+                "namespace": "vkedu",
+                "resourceVersion": "1187",
+                "uid": "d1cec8f0-cd54-4897-8e0c-13fd1dad9247"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-0-tkswq",
+                "namespace": "vkedu",
+                "resourceVersion": "1182",
+                "uid": "ceeeab00-3a0f-4d20-87d0-886046fbb0ea"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-0-tkswq.18ed335d517a9ad6",
+                "namespace": "vkedu",
+                "resourceVersion": "1195",
+                "uid": "01effc72-4ee2-40a7-9941-6d51008b0388"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:01Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-0",
+                "namespace": "vkedu",
+                "resourceVersion": "1179",
+                "uid": "c251fede-874d-4c27-9b18-3236c2108641"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:01Z",
+            "message": "Created pod: pairs-part-0-tkswq",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:01Z",
+                "name": "pairs-part-0.18ed335d2eebc730",
+                "namespace": "vkedu",
+                "resourceVersion": "1181",
+                "uid": "c6e21b4a-8794-4bbf-93b0-416bd5616429"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:14Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-0",
+                "namespace": "vkedu",
+                "resourceVersion": "1250",
+                "uid": "c251fede-874d-4c27-9b18-3236c2108641"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:14Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:14Z",
+                "name": "pairs-part-0.18ed336020301ce7",
+                "namespace": "vkedu",
+                "resourceVersion": "1254",
+                "uid": "b6f6b10b-b4e6-489c-88c9-e940423e5895"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-part-1-7xnp7",
+                "namespace": "vkedu",
+                "resourceVersion": "1189",
+                "uid": "b8020b19-af70-418a-a722-2b70d22b5580"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Successfully assigned vkedu/pairs-part-1-7xnp7 to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-1-7xnp7.18ed335d4e598131",
+                "namespace": "vkedu",
+                "resourceVersion": "1193",
+                "uid": "95f5bc75-9cd7-4e04-b30b-a42bbd61fea5"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-1-7xnp7",
+                "namespace": "vkedu",
+                "resourceVersion": "1191",
+                "uid": "b8020b19-af70-418a-a722-2b70d22b5580"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-1-7xnp7.18ed335d6a641a48",
+                "namespace": "vkedu",
+                "resourceVersion": "1196",
+                "uid": "76a82167-3216-4624-b9a5-a28e6150d783"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-1-7xnp7",
+                "namespace": "vkedu",
+                "resourceVersion": "1191",
+                "uid": "b8020b19-af70-418a-a722-2b70d22b5580"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-1-7xnp7.18ed335d6c39e5fd",
+                "namespace": "vkedu",
+                "resourceVersion": "1197",
+                "uid": "b1beab07-ca5b-4561-808a-e2f5af4eb8ad"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-1-7xnp7",
+                "namespace": "vkedu",
+                "resourceVersion": "1191",
+                "uid": "b8020b19-af70-418a-a722-2b70d22b5580"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-1-7xnp7.18ed335d708053a9",
+                "namespace": "vkedu",
+                "resourceVersion": "1205",
+                "uid": "faf339ea-32ec-48a5-af1e-78d6784c6175"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-1",
+                "namespace": "vkedu",
+                "resourceVersion": "1188",
+                "uid": "3375ac2d-e0f3-4ca7-acb4-d29d9ba2f55c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Created pod: pairs-part-1-7xnp7",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-1.18ed335d4dae0d77",
+                "namespace": "vkedu",
+                "resourceVersion": "1190",
+                "uid": "9ccf5acf-f839-46bc-b952-de48ae5b5144"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:15Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-1",
+                "namespace": "vkedu",
+                "resourceVersion": "1266",
+                "uid": "3375ac2d-e0f3-4ca7-acb4-d29d9ba2f55c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:15Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:15Z",
+                "name": "pairs-part-1.18ed33605da7d66f",
+                "namespace": "vkedu",
+                "resourceVersion": "1269",
+                "uid": "2aa0895f-c950-4baa-a949-12413bd527d7"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-part-2-w4dsc",
+                "namespace": "vkedu",
+                "resourceVersion": "1199",
+                "uid": "5a972130-a186-4d8d-abd9-184cf1612985"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Successfully assigned vkedu/pairs-part-2-w4dsc to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-2-w4dsc.18ed335d6f7ce203",
+                "namespace": "vkedu",
+                "resourceVersion": "1203",
+                "uid": "793d9531-9795-453c-8998-7e9300190682"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-2-w4dsc",
+                "namespace": "vkedu",
+                "resourceVersion": "1201",
+                "uid": "5a972130-a186-4d8d-abd9-184cf1612985"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-2-w4dsc.18ed335d8d53b575",
+                "namespace": "vkedu",
+                "resourceVersion": "1210",
+                "uid": "c682203b-2472-4e4a-8699-05f647dcfc37"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-2-w4dsc",
+                "namespace": "vkedu",
+                "resourceVersion": "1201",
+                "uid": "5a972130-a186-4d8d-abd9-184cf1612985"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-2-w4dsc.18ed335d8f4ddf5f",
+                "namespace": "vkedu",
+                "resourceVersion": "1211",
+                "uid": "6982edc3-07ce-4e40-928d-c349fcb2e960"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-2-w4dsc",
+                "namespace": "vkedu",
+                "resourceVersion": "1201",
+                "uid": "5a972130-a186-4d8d-abd9-184cf1612985"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-2-w4dsc.18ed335d93f1885f",
+                "namespace": "vkedu",
+                "resourceVersion": "1219",
+                "uid": "b7c14820-b083-428f-913b-24b0d733597f"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:02Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-2",
+                "namespace": "vkedu",
+                "resourceVersion": "1198",
+                "uid": "e266b0bf-af47-466f-816e-ea8ba2ff14aa"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:02Z",
+            "message": "Created pod: pairs-part-2-w4dsc",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:02Z",
+                "name": "pairs-part-2.18ed335d6ef70ad5",
+                "namespace": "vkedu",
+                "resourceVersion": "1200",
+                "uid": "c3348b97-8e46-4e67-8384-ab1bd61341d6"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:15Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-2",
+                "namespace": "vkedu",
+                "resourceVersion": "1260",
+                "uid": "e266b0bf-af47-466f-816e-ea8ba2ff14aa"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:15Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:15Z",
+                "name": "pairs-part-2.18ed33605b930c74",
+                "namespace": "vkedu",
+                "resourceVersion": "1265",
+                "uid": "abb82c5f-97cc-4187-aa41-4332b5ca1d1b"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-part-3-5hrl4",
+                "namespace": "vkedu",
+                "resourceVersion": "1213",
+                "uid": "a8c95315-6921-408a-b69f-dd9efcd57d31"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Successfully assigned vkedu/pairs-part-3-5hrl4 to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-3-5hrl4.18ed335d91930217",
+                "namespace": "vkedu",
+                "resourceVersion": "1217",
+                "uid": "3e43c9c0-5016-47e3-a3db-45120d64246c"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-3-5hrl4",
+                "namespace": "vkedu",
+                "resourceVersion": "1215",
+                "uid": "a8c95315-6921-408a-b69f-dd9efcd57d31"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-3-5hrl4.18ed335db3fb2f38",
+                "namespace": "vkedu",
+                "resourceVersion": "1220",
+                "uid": "35a0ccc1-9c6b-4314-9e66-8db02d0067b5"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-3-5hrl4",
+                "namespace": "vkedu",
+                "resourceVersion": "1215",
+                "uid": "a8c95315-6921-408a-b69f-dd9efcd57d31"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-3-5hrl4.18ed335db5824f40",
+                "namespace": "vkedu",
+                "resourceVersion": "1221",
+                "uid": "2c40ae34-7c00-4d13-970b-ac7bbbb4d61a"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:04Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-part-3-5hrl4",
+                "namespace": "vkedu",
+                "resourceVersion": "1215",
+                "uid": "a8c95315-6921-408a-b69f-dd9efcd57d31"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:04Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:04Z",
+                "name": "pairs-part-3-5hrl4.18ed335dba44fd97",
+                "namespace": "vkedu",
+                "resourceVersion": "1222",
+                "uid": "89d35083-96e5-465a-afad-635afe34a200"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:03Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-3",
+                "namespace": "vkedu",
+                "resourceVersion": "1212",
+                "uid": "d3729ac8-6f7e-4363-866d-5cb90ec0be51"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:03Z",
+            "message": "Created pod: pairs-part-3-5hrl4",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:03Z",
+                "name": "pairs-part-3.18ed335d90c7ff60",
+                "namespace": "vkedu",
+                "resourceVersion": "1214",
+                "uid": "6f05b82a-84ae-4aba-bdcf-519e38e79887"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:16Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-part-3",
+                "namespace": "vkedu",
+                "resourceVersion": "1271",
+                "uid": "d3729ac8-6f7e-4363-866d-5cb90ec0be51"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:16Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:16Z",
+                "name": "pairs-part-3.18ed336097c7daa4",
+                "namespace": "vkedu",
+                "resourceVersion": "1274",
+                "uid": "9b4e6a9c-8dc5-4c75-8008-d0f46e012ae8"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-priority-high-ftlsh",
+                "namespace": "vkedu",
+                "resourceVersion": "1406",
+                "uid": "1b53379b-2af5-4bc6-978e-1a84ce79972f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:05Z",
+            "message": "0/2 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s).",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:05Z",
+                "name": "pairs-priority-high-ftlsh.18ed336c128debf8",
+                "namespace": "vkedu",
+                "resourceVersion": "1409",
+                "uid": "5e8098ff-f11e-4b70-9674-303b1d2a013d"
+            },
+            "reason": "FailedScheduling",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-priority-high-ftlsh",
+                "namespace": "vkedu",
+                "resourceVersion": "1410",
+                "uid": "1b53379b-2af5-4bc6-978e-1a84ce79972f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:05Z",
+            "message": "Successfully assigned vkedu/pairs-priority-high-ftlsh to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:05Z",
+                "name": "pairs-priority-high-ftlsh.18ed336c1634f33d",
+                "namespace": "vkedu",
+                "resourceVersion": "1417",
+                "uid": "c987c76c-e8e4-472b-9a0b-831f68a1d952"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-priority-high-ftlsh",
+                "namespace": "vkedu",
+                "resourceVersion": "1415",
+                "uid": "1b53379b-2af5-4bc6-978e-1a84ce79972f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:06Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:06Z",
+                "name": "pairs-priority-high-ftlsh.18ed336c3512b0f2",
+                "namespace": "vkedu",
+                "resourceVersion": "1420",
+                "uid": "8546cd70-6d7b-4f84-8588-3e84e94a78e2"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-priority-high-ftlsh",
+                "namespace": "vkedu",
+                "resourceVersion": "1415",
+                "uid": "1b53379b-2af5-4bc6-978e-1a84ce79972f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:06Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:06Z",
+                "name": "pairs-priority-high-ftlsh.18ed336c387f84fc",
+                "namespace": "vkedu",
+                "resourceVersion": "1421",
+                "uid": "613539a9-f0fb-4335-ac2e-3508da692e56"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-priority-high-ftlsh",
+                "namespace": "vkedu",
+                "resourceVersion": "1415",
+                "uid": "1b53379b-2af5-4bc6-978e-1a84ce79972f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:06Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:06Z",
+                "name": "pairs-priority-high-ftlsh.18ed336c3d9e05d7",
+                "namespace": "vkedu",
+                "resourceVersion": "1422",
+                "uid": "5d8b2287-79a4-4591-82b4-5f7fe9d24ecd"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:05Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-priority-high",
+                "namespace": "vkedu",
+                "resourceVersion": "1405",
+                "uid": "cadb93a1-6548-4186-b144-5316bd59683c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:05Z",
+            "message": "Created pod: pairs-priority-high-ftlsh",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:05Z",
+                "name": "pairs-priority-high.18ed336c1263c807",
+                "namespace": "vkedu",
+                "resourceVersion": "1407",
+                "uid": "b9be1c39-7586-4a67-872e-5488ab40f778"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:21Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-priority-high",
+                "namespace": "vkedu",
+                "resourceVersion": "1449",
+                "uid": "cadb93a1-6548-4186-b144-5316bd59683c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:21Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:21Z",
+                "name": "pairs-priority-high.18ed336fc7fe16ec",
+                "namespace": "vkedu",
+                "resourceVersion": "1452",
+                "uid": "fb442d0e-1efe-4e27-81ac-ea8440da0401"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:52Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-profile-bqm6q",
+                "namespace": "vkedu",
+                "resourceVersion": "809",
+                "uid": "3553bba9-5a37-4fcb-a327-0dfe108e634b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:52Z",
+            "message": "Successfully assigned vkedu/pairs-profile-bqm6q to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:52Z",
+                "name": "pairs-profile-bqm6q.18ed3331234b268b",
+                "namespace": "vkedu",
+                "resourceVersion": "813",
+                "uid": "8e7d1e58-5978-4d28-b9ef-dd59139a70bf"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:53Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-profile-bqm6q",
+                "namespace": "vkedu",
+                "resourceVersion": "811",
+                "uid": "3553bba9-5a37-4fcb-a327-0dfe108e634b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:53Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:53Z",
+                "name": "pairs-profile-bqm6q.18ed333140939767",
+                "namespace": "vkedu",
+                "resourceVersion": "815",
+                "uid": "4b87d986-4469-4ea6-a849-4a2e84036119"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:53Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-profile-bqm6q",
+                "namespace": "vkedu",
+                "resourceVersion": "811",
+                "uid": "3553bba9-5a37-4fcb-a327-0dfe108e634b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:53Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:53Z",
+                "name": "pairs-profile-bqm6q.18ed333143a6681c",
+                "namespace": "vkedu",
+                "resourceVersion": "816",
+                "uid": "82d865b0-5404-4fee-9140-3924ef1790f0"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:53Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-profile-bqm6q",
+                "namespace": "vkedu",
+                "resourceVersion": "811",
+                "uid": "3553bba9-5a37-4fcb-a327-0dfe108e634b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:53Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:53Z",
+                "name": "pairs-profile-bqm6q.18ed33314737c4c4",
+                "namespace": "vkedu",
+                "resourceVersion": "817",
+                "uid": "29b941e1-db9c-47c3-ba6b-d0d0d2dd6eee"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:01:52Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-profile",
+                "namespace": "vkedu",
+                "resourceVersion": "808",
+                "uid": "ba174417-5662-49fe-a69d-454527aa38d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:01:52Z",
+            "message": "Created pod: pairs-profile-bqm6q",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:01:52Z",
+                "name": "pairs-profile.18ed333122a40a41",
+                "namespace": "vkedu",
+                "resourceVersion": "810",
+                "uid": "c436c08d-54fc-4584-9a20-0b5d44119270"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:35Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-profile",
+                "namespace": "vkedu",
+                "resourceVersion": "931",
+                "uid": "ba174417-5662-49fe-a69d-454527aa38d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:35Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:35Z",
+                "name": "pairs-profile.18ed333b39a871a4",
+                "namespace": "vkedu",
+                "resourceVersion": "934",
+                "uid": "98608b03-397d-44ab-800d-19c66c1d7269"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:39Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-waiting-n9277",
+                "namespace": "vkedu",
+                "resourceVersion": "1335",
+                "uid": "c4cbd5e2-dcf9-448a-91d3-31dc1b6ce42d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:39Z",
+            "message": "0/2 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:39Z",
+                "name": "pairs-waiting-n9277.18ed3366150f5333",
+                "namespace": "vkedu",
+                "resourceVersion": "1338",
+                "uid": "4f347c29-d7e4-489d-8f2e-e8995f012d9f"
+            },
+            "reason": "FailedScheduling",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "pairs-waiting-n9277",
+                "namespace": "vkedu",
+                "resourceVersion": "1339",
+                "uid": "c4cbd5e2-dcf9-448a-91d3-31dc1b6ce42d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:41Z",
+            "message": "Successfully assigned vkedu/pairs-waiting-n9277 to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:41Z",
+                "name": "pairs-waiting-n9277.18ed336664a9a0a1",
+                "namespace": "vkedu",
+                "resourceVersion": "1346",
+                "uid": "d90cc916-3a76-4ad4-b296-9e9347e27cfc"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-waiting-n9277",
+                "namespace": "vkedu",
+                "resourceVersion": "1344",
+                "uid": "c4cbd5e2-dcf9-448a-91d3-31dc1b6ce42d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:41Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:41Z",
+                "name": "pairs-waiting-n9277.18ed336682e212ba",
+                "namespace": "vkedu",
+                "resourceVersion": "1349",
+                "uid": "5aa9103a-daea-4794-9ccd-be1be19f0494"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-waiting-n9277",
+                "namespace": "vkedu",
+                "resourceVersion": "1344",
+                "uid": "c4cbd5e2-dcf9-448a-91d3-31dc1b6ce42d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:41Z",
+            "message": "Created container: pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:41Z",
+                "name": "pairs-waiting-n9277.18ed336685d4f42e",
+                "namespace": "vkedu",
+                "resourceVersion": "1350",
+                "uid": "e452d7df-0681-4c65-94cb-4335b8335d57"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{pairs}",
+                "kind": "Pod",
+                "name": "pairs-waiting-n9277",
+                "namespace": "vkedu",
+                "resourceVersion": "1344",
+                "uid": "c4cbd5e2-dcf9-448a-91d3-31dc1b6ce42d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:41Z",
+            "message": "Started container pairs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:41Z",
+                "name": "pairs-waiting-n9277.18ed33668990c281",
+                "namespace": "vkedu",
+                "resourceVersion": "1351",
+                "uid": "a862c59c-2e6b-4e4f-aea7-1f89e2a76066"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:39Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-waiting",
+                "namespace": "vkedu",
+                "resourceVersion": "1334",
+                "uid": "59cfcfbb-a91d-47c3-87a8-f68eff48b09e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:39Z",
+            "message": "Created pod: pairs-waiting-n9277",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:39Z",
+                "name": "pairs-waiting.18ed336614b99a15",
+                "namespace": "vkedu",
+                "resourceVersion": "1336",
+                "uid": "29028317-b100-4166-901f-d3ddeb968745"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:05:57Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "pairs-waiting",
+                "namespace": "vkedu",
+                "resourceVersion": "1380",
+                "uid": "59cfcfbb-a91d-47c3-87a8-f68eff48b09e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:05:57Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:05:57Z",
+                "name": "pairs-waiting.18ed336a2d163b5b",
+                "namespace": "vkedu",
+                "resourceVersion": "1383",
+                "uid": "83d4d2bb-e87d-43d7-974b-34ababba75c5"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "priority-low",
+                "namespace": "vkedu",
+                "resourceVersion": "1392",
+                "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:03Z",
+            "message": "Successfully assigned vkedu/priority-low to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:03Z",
+                "name": "priority-low.18ed336b7b6a2f93",
+                "namespace": "vkedu",
+                "resourceVersion": "1394",
+                "uid": "c194bba0-66f3-46ac-8bbf-1709bafe136c"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "priority-low",
+                "namespace": "vkedu",
+                "resourceVersion": "1393",
+                "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:03Z",
+            "message": "Container image \"vkedu-pairs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:03Z",
+                "name": "priority-low.18ed336b9a2780a4",
+                "namespace": "vkedu",
+                "resourceVersion": "1398",
+                "uid": "f8141e1f-c30c-4ce1-befb-0aa6c67b9ee7"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "priority-low",
+                "namespace": "vkedu",
+                "resourceVersion": "1393",
+                "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:03Z",
+            "message": "Created container: reservation",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:03Z",
+                "name": "priority-low.18ed336b9d7f3c47",
+                "namespace": "vkedu",
+                "resourceVersion": "1399",
+                "uid": "974d601f-8266-4007-a224-1dd9137d12b7"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "priority-low",
+                "namespace": "vkedu",
+                "resourceVersion": "1393",
+                "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:03Z",
+            "message": "Started container reservation",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:03Z",
+                "name": "priority-low.18ed336ba139e730",
+                "namespace": "vkedu",
+                "resourceVersion": "1400",
+                "uid": "6e02afbc-9aa3-4d24-9522-7bf5badee98f"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservation}",
+                "kind": "Pod",
+                "name": "priority-low",
+                "namespace": "vkedu",
+                "resourceVersion": "1393",
+                "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:05Z",
+            "message": "Stopping container reservation",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:05Z",
+                "name": "priority-low.18ed336c154e2ad5",
+                "namespace": "vkedu",
+                "resourceVersion": "1414",
+                "uid": "0795ddde-a703-4ac9-bf1b-c1b2175d8f70"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:06:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "priority-low",
+                "namespace": "vkedu",
+                "resourceVersion": "1401",
+                "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:06:05Z",
+            "message": "Preempted by pod 1b53379b-2af5-4bc6-978e-1a84ce79972f on node vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:06:05Z",
+                "name": "priority-low.18ed336c15a768d0",
+                "namespace": "vkedu",
+                "resourceVersion": "1416",
+                "uid": "825d82c2-32d2-4263-8fe6-645ac84728bb"
+            },
+            "reason": "Preempted",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:22Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "858",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:22Z",
+            "message": "Successfully assigned vkedu/rustfs-0 to vkedu-worker",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:22Z",
+                "name": "rustfs-0.18ed333830ea2cd5",
+                "namespace": "vkedu",
+                "resourceVersion": "895",
+                "uid": "fe4ea1a9-6195-4640-8397-0fabf60585fe"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.initContainers{prepare-folders}",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "894",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:23Z",
+            "message": "Container image \"alpine:3.21\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:23Z",
+                "name": "rustfs-0.18ed3338546ff9f1",
+                "namespace": "vkedu",
+                "resourceVersion": "897",
+                "uid": "8dd153ad-b1f5-4d0d-820d-459bcb8109df"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.initContainers{prepare-folders}",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "894",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:23Z",
+            "message": "Created container: prepare-folders",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:23Z",
+                "name": "rustfs-0.18ed333858e7bf8c",
+                "namespace": "vkedu",
+                "resourceVersion": "898",
+                "uid": "8045be25-139c-4290-b56e-57647b9e0d63"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.initContainers{prepare-folders}",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "894",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:23Z",
+            "message": "Started container prepare-folders",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:23Z",
+                "name": "rustfs-0.18ed33385e804fd6",
+                "namespace": "vkedu",
+                "resourceVersion": "899",
+                "uid": "7cd2e7b4-1a8d-4153-acc8-6244ff40621b"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{rustfs}",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "894",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:23Z",
+            "message": "Container image \"vkedu-rustfs:lab05\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:23Z",
+                "name": "rustfs-0.18ed333867aa9a0b",
+                "namespace": "vkedu",
+                "resourceVersion": "900",
+                "uid": "3aa6d0a5-b396-40e4-8d6c-b16c012d2277"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{rustfs}",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "894",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:23Z",
+            "message": "Created container: rustfs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:23Z",
+                "name": "rustfs-0.18ed33386c1a7b79",
+                "namespace": "vkedu",
+                "resourceVersion": "904",
+                "uid": "fea15868-44ad-41ae-ba60-e4ee14a3e62c"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{rustfs}",
+                "kind": "Pod",
+                "name": "rustfs-0",
+                "namespace": "vkedu",
+                "resourceVersion": "894",
+                "uid": "7e305059-948d-4f58-8fa2-f5ff2e0d109b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:23Z",
+            "message": "Started container rustfs",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:23Z",
+                "name": "rustfs-0.18ed333873b265a9",
+                "namespace": "vkedu",
+                "resourceVersion": "905",
+                "uid": "01bac76d-6a33-4aea-b17c-795ad023856f"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "vkedu-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "vkedu-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:17Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "rustfs-data",
+                "namespace": "vkedu",
+                "resourceVersion": "854",
+                "uid": "e2c9901e-55e3-4e23-aac9-d32f62bb9533"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:17Z",
+            "message": "waiting for first consumer to be created before binding",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:17Z",
+                "name": "rustfs-data.18ed3336fec40536",
+                "namespace": "vkedu",
+                "resourceVersion": "855",
+                "uid": "28703e44-d00d-44b5-b34c-300f4f36cb4d"
+            },
+            "reason": "WaitForFirstConsumer",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:17Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "rustfs-data",
+                "namespace": "vkedu",
+                "resourceVersion": "862",
+                "uid": "e2c9901e-55e3-4e23-aac9-d32f62bb9533"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:17Z",
+            "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:17Z",
+                "name": "rustfs-data.18ed33370690af1a",
+                "namespace": "vkedu",
+                "resourceVersion": "863",
+                "uid": "733a685d-68c9-44e7-8680-04bfeddd7f1f"
+            },
+            "reason": "ExternalProvisioning",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:17Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "rustfs-data",
+                "namespace": "vkedu",
+                "resourceVersion": "862",
+                "uid": "e2c9901e-55e3-4e23-aac9-d32f62bb9533"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:17Z",
+            "message": "External provisioner is provisioning volume for claim \"vkedu/rustfs-data\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:17Z",
+                "name": "rustfs-data.18ed333707cf1c76",
+                "namespace": "vkedu",
+                "resourceVersion": "865",
+                "uid": "6e9fb81f-dbcd-4138-9bb8-14e4c9164b65"
+            },
+            "reason": "Provisioning",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-57f858859-7ls74_a2da4943-32c0-4e70-acdb-9463b0563172",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-57f858859-7ls74_a2da4943-32c0-4e70-acdb-9463b0563172"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:21Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "rustfs-data",
+                "namespace": "vkedu",
+                "resourceVersion": "862",
+                "uid": "e2c9901e-55e3-4e23-aac9-d32f62bb9533"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:21Z",
+            "message": "Successfully provisioned volume pvc-e2c9901e-55e3-4e23-aac9-d32f62bb9533",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:21Z",
+                "name": "rustfs-data.18ed3337fd8dd0aa",
+                "namespace": "vkedu",
+                "resourceVersion": "888",
+                "uid": "119529d8-86be-4d0d-99f5-899e13c8c608"
+            },
+            "reason": "ProvisioningSucceeded",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-57f858859-7ls74_a2da4943-32c0-4e70-acdb-9463b0563172",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-57f858859-7ls74_a2da4943-32c0-4e70-acdb-9463b0563172"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-01T18:02:17Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "rustfs",
+                "namespace": "vkedu",
+                "resourceVersion": "856",
+                "uid": "bd724bbd-4537-4fb4-a1e1-15ad24e09175"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-01T18:02:17Z",
+            "message": "create Pod rustfs-0 in StatefulSet rustfs successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-01T18:02:17Z",
+                "name": "rustfs.18ed333704c3c9ab",
+                "namespace": "vkedu",
+                "resourceVersion": "859",
+                "uid": "8dc15479-ab66-42dd-907e-50ae96e41ee4"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+Preemption events: [{"apiVersion": "v1", "count": 1, "eventTime": null, "firstTimestamp": "2026-12-01T18:06:05Z", "involvedObject": {"apiVersion": "v1", "kind": "Pod", "name": "priority-low", "namespace": "vkedu", "resourceVersion": "1401", "uid": "864920e7-ae56-41ef-b81f-b4d716d48f2a"}, "kind": "Event", "lastTimestamp": "2026-12-01T18:06:05Z", "message": "Preempted by pod 1b53379b-2af5-4bc6-978e-1a84ce79972f on node vkedu-worker", "metadata": {"creationTimestamp": "2026-12-01T18:06:05Z", "name": "priority-low.18ed336c15a768d0", "namespace": "vkedu", "resourceVersion": "1416", "uid": "825d82c2-32d2-4263-8fe6-645ac84728bb"}, "reason": "Preempted", "reportingComponent": "default-scheduler", "reportingInstance": "", "source": {"component": "default-scheduler"}, "type": "Normal"}]
+$ kubectl --kubeconfig .kubeconfig get pod priority-low -n vkedu -o wide
+Error from server (NotFound): pods "priority-low" not found
+$ kubectl --kubeconfig .kubeconfig delete pod priority-low -n vkedu --ignore-not-found=true

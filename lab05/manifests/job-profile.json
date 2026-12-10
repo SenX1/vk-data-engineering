@@ -1,0 +1,64 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "pairs-profile",
+    "namespace": "vkedu"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 240,
+    "template": {
+      "metadata": {
+        "labels": {
+          "experiment": "pairs-profile"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "nodeSelector": {
+          "lab": "vkedu-worker"
+        },
+        "containers": [
+          {
+            "name": "pairs",
+            "image": "vkedu-pairs:lab05",
+            "imagePullPolicy": "Never",
+            "command": [
+              "python",
+              "pairs.py",
+              "count",
+              "--input-key",
+              "php/it_vacancies_2024.csv",
+              "--output-key",
+              "php/lab05/pairs-profile.csv"
+            ],
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "s3-credentials"
+                }
+              }
+            ],
+            "env": [
+              {
+                "name": "S3_ENDPOINT",
+                "value": "http://host.docker.internal:19000"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "16Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

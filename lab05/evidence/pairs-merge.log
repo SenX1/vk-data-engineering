@@ -1,0 +1,64 @@
+{"status": "started", "mode": "merge"}
+{
+  "input_results": 4,
+  "bucket": "hh-lake",
+  "input_key": null,
+  "output_key": "php/lab05/final/pairs.csv",
+  "unique_pairs": 15915,
+  "pair_occurrences": 135356,
+  "seconds": 0.804,
+  "peak_rss_bytes": 59314176,
+  "cgroup_peak_bytes": 49991680,
+  "top_10": [
+    {
+      "skill1": "mysql",
+      "skill2": "php",
+      "vacancies": 2096
+    },
+    {
+      "skill1": "git",
+      "skill2": "php",
+      "vacancies": 1686
+    },
+    {
+      "skill1": "laravel",
+      "skill2": "php",
+      "vacancies": 1342
+    },
+    {
+      "skill1": "git",
+      "skill2": "mysql",
+      "vacancies": 1116
+    },
+    {
+      "skill1": "javascript",
+      "skill2": "php",
+      "vacancies": 1103
+    },
+    {
+      "skill1": "php",
+      "skill2": "postgresql",
+      "vacancies": 975
+    },
+    {
+      "skill1": "docker",
+      "skill2": "php",
+      "vacancies": 907
+    },
+    {
+      "skill1": "php",
+      "skill2": "symfony",
+      "vacancies": 872
+    },
+    {
+      "skill1": "html",
+      "skill2": "php",
+      "vacancies": 839
+    },
+    {
+      "skill1": "php",
+      "skill2": "sql",
+      "vacancies": 800
+    }
+  ]
+}

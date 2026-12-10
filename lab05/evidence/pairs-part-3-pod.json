@@ -1,0 +1,258 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "creationTimestamp": "2026-12-01T18:05:03Z",
+    "generateName": "pairs-part-3-",
+    "generation": 1,
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "d3729ac8-6f7e-4363-866d-5cb90ec0be51",
+      "batch.kubernetes.io/job-name": "pairs-part-3",
+      "controller-uid": "d3729ac8-6f7e-4363-866d-5cb90ec0be51",
+      "experiment": "pairs-part-3",
+      "job-name": "pairs-part-3"
+    },
+    "name": "pairs-part-3-5hrl4",
+    "namespace": "vkedu",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "pairs-part-3",
+        "uid": "d3729ac8-6f7e-4363-866d-5cb90ec0be51"
+      }
+    ],
+    "resourceVersion": "1272",
+    "uid": "a8c95315-6921-408a-b69f-dd9efcd57d31"
+  },
+  "spec": {
+    "containers": [
+      {
+        "command": [
+          "python",
+          "pairs.py",
+          "count",
+          "--input-key",
+          "php/lab05/input/part-3.csv",
+          "--output-key",
+          "php/lab05/partial/part-3.csv"
+        ],
+        "env": [
+          {
+            "name": "S3_ENDPOINT",
+            "value": "http://rustfs:9000"
+          }
+        ],
+        "envFrom": [
+          {
+            "secretRef": {
+              "name": "s3-credentials"
+            }
+          }
+        ],
+        "image": "vkedu-pairs:lab05",
+        "imagePullPolicy": "Never",
+        "name": "pairs",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "96Mi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "16Mi"
+          }
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-z286r",
+            "readOnly": true
+          }
+        ]
+      }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "vkedu-worker",
+    "nodeSelector": {
+      "lab": "vkedu-worker"
+    },
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Never",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "serviceAccount": "default",
+    "serviceAccountName": "default",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      }
+    ],
+    "volumes": [
+      {
+        "name": "kube-api-access-z286r",
+        "projected": {
+          "defaultMode": 420,
+          "sources": [
+            {
+              "serviceAccountToken": {
+                "expirationSeconds": 3607,
+                "path": "token"
+              }
+            },
+            {
+              "configMap": {
+                "items": [
+                  {
+                    "key": "ca.crt",
+                    "path": "ca.crt"
+                  }
+                ],
+                "name": "kube-root-ca.crt"
+              }
+            },
+            {
+              "downwardAPI": {
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    },
+                    "path": "namespace"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T18:05:15Z",
+        "observedGeneration": 1,
+        "status": "False",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T18:05:03Z",
+        "observedGeneration": 1,
+        "reason": "PodCompleted",
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T18:05:14Z",
+        "observedGeneration": 1,
+        "reason": "PodCompleted",
+        "status": "False",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T18:05:14Z",
+        "observedGeneration": 1,
+        "reason": "PodCompleted",
+        "status": "False",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T18:05:03Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "250m",
+          "memory": "16Mi"
+        },
+        "containerID": "containerd://a87e7237b4449a05c456e4836334eaeaf02615d2b960fcc850d74eb9c5cdf64f",
+        "image": "docker.io/library/vkedu-pairs:lab05",
+        "imageID": "docker.io/library/import-2026-12-01@sha256:82919700b3474e29113eb19f73a81ee98f6669e98b23a2be898be05ddbeab431",
+        "lastState": {},
+        "name": "pairs",
+        "ready": false,
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "96Mi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "16Mi"
+          }
+        },
+        "restartCount": 0,
+        "started": false,
+        "state": {
+          "terminated": {
+            "containerID": "containerd://a87e7237b4449a05c456e4836334eaeaf02615d2b960fcc850d74eb9c5cdf64f",
+            "exitCode": 0,
+            "finishedAt": "2026-12-01T18:05:13Z",
+            "reason": "Completed",
+            "startedAt": "2026-12-01T18:05:04Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-z286r",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ],
+    "hostIP": "172.21.0.3",
+    "hostIPs": [
+      {
+        "ip": "172.21.0.3"
+      }
+    ],
+    "observedGeneration": 1,
+    "phase": "Succeeded",
+    "podIP": "10.244.1.12",
+    "podIPs": [
+      {
+        "ip": "10.244.1.12"
+      }
+    ],
+    "qosClass": "Burstable",
+    "startTime": "2026-12-01T18:05:03Z"
+  }
+}

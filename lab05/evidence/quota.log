@@ -1,0 +1,24 @@
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\quota.yaml
+namespace/vkedu-quota created
+resourcequota/experiment created
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\quota-first.json
+pod/quota-first created
+$ kubectl --kubeconfig .kubeconfig wait pod/quota-first -n vkedu-quota --for=condition=Ready --timeout=90s
+pod/quota-first condition met
+$ kubectl --kubeconfig .kubeconfig apply -f manifests\quota-second.json
+Error from server (Forbidden): error when creating "manifests\\quota-second.json": pods "quota-second" is forbidden: exceeded quota: experiment, requested: requests.cpu=300m, used: requests.cpu=300m, limited: requests.cpu=500m
+$ kubectl --kubeconfig .kubeconfig describe resourcequota experiment -n vkedu-quota
+Name:            experiment
+Namespace:       vkedu-quota
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       300m  1
+limits.memory    64Mi  512Mi
+pods             1     2
+requests.cpu     300m  500m
+requests.memory  32Mi  256Mi
+$ kubectl --kubeconfig .kubeconfig get pods -n vkedu-quota -o wide
+NAME          READY   STATUS    RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+quota-first   1/1     Running   0          2s    10.244.1.8   vkedu-worker   <none>           <none>
+$ kubectl --kubeconfig .kubeconfig delete pod quota-first -n vkedu-quota
+pod "quota-first" deleted from vkedu-quota namespace

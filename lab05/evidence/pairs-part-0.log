@@ -1,0 +1,65 @@
+{"status": "started", "mode": "count"}
+{
+  "read_rows": 57347,
+  "selected_rows": 1321,
+  "bucket": "hh-lake",
+  "input_key": "php/lab05/input/part-0.csv",
+  "output_key": "php/lab05/partial/part-0.csv",
+  "unique_pairs": 8134,
+  "pair_occurrences": 33422,
+  "seconds": 8.404,
+  "peak_rss_bytes": 54886400,
+  "cgroup_peak_bytes": 46391296,
+  "top_10": [
+    {
+      "skill1": "mysql",
+      "skill2": "php",
+      "vacancies": 496
+    },
+    {
+      "skill1": "git",
+      "skill2": "php",
+      "vacancies": 410
+    },
+    {
+      "skill1": "laravel",
+      "skill2": "php",
+      "vacancies": 295
+    },
+    {
+      "skill1": "git",
+      "skill2": "mysql",
+      "vacancies": 268
+    },
+    {
+      "skill1": "javascript",
+      "skill2": "php",
+      "vacancies": 264
+    },
+    {
+      "skill1": "php",
+      "skill2": "postgresql",
+      "vacancies": 246
+    },
+    {
+      "skill1": "docker",
+      "skill2": "php",
+      "vacancies": 225
+    },
+    {
+      "skill1": "html",
+      "skill2": "php",
+      "vacancies": 208
+    },
+    {
+      "skill1": "php",
+      "skill2": "symfony",
+      "vacancies": 202
+    },
+    {
+      "skill1": "php",
+      "skill2": "sql",
+      "vacancies": 196
+    }
+  ]
+}
