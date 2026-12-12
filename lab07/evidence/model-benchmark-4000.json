@@ -1,0 +1,829 @@
+{
+  "started_at": "2026-12-12T11:15:13.910099+00:00",
+  "finished_at": "2026-12-12T11:15:43.746089+00:00",
+  "model": "qwen2.5-coder:7b",
+  "context_tokens": 16384,
+  "temperature": 0,
+  "seed": 42,
+  "sample_size": 20,
+  "selection": "20 longest descriptions from the prepared silver sample",
+  "chunk_chars": 4000,
+  "chunk_overlap": 200,
+  "changed_answers": 1,
+  "full_seconds": 20.868680100073107,
+  "chunked_seconds": 8.93031909968704,
+  "time_factor": 0.4279292728079988,
+  "accuracy_claim": "Answer changes are measured; no labeled truth set was used.",
+  "results": [
+    {
+      "vacancy_id": 106662282,
+      "name": "Go+PHP разработчик в команду электричек сервиса путешествий",
+      "description_chars": 6402,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 1.7920429001096636,
+        "description_chars": 6402,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 2498,
+        "eval_count": 12,
+        "total_duration_ns": 1790280200,
+        "load_duration_ns": 26378400,
+        "prompt_eval_duration_ns": 1329442700,
+        "eval_duration_ns": 420165300,
+        "done_reason": "stop"
+      },
+      "chunk_count": 2,
+      "chunk_results": [
+        {
+          "answer": "не указано",
+          "timing": {
+            "seconds": 0.4420129000209272,
+            "description_chars": 4000,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1677,
+            "eval_count": 13,
+            "total_duration_ns": 440489400,
+            "load_duration_ns": 21925600,
+            "prompt_eval_duration_ns": 26294700,
+            "eval_duration_ns": 380217300,
+            "done_reason": "stop"
+          }
+        },
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.8978534999769181,
+            "description_chars": 2602,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1227,
+            "eval_count": 12,
+            "total_duration_ns": 896338900,
+            "load_duration_ns": 21912000,
+            "prompt_eval_duration_ns": 355010900,
+            "eval_duration_ns": 510815500,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 1.3403046999592334,
+      "changed": false
+    },
+    {
+      "vacancy_id": 81566025,
+      "name": "Junior/Junior+ PHP Разработчик (Junior/Junior+ PHP Backend Developer)",
+      "description_chars": 4214,
+      "full_format": "не указано",
+      "full_timing": {
+        "seconds": 1.279779199976474,
+        "description_chars": 4214,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1683,
+        "eval_count": 13,
+        "total_duration_ns": 1265211000,
+        "load_duration_ns": 25842700,
+        "prompt_eval_duration_ns": 673833100,
+        "eval_duration_ns": 552992100,
+        "done_reason": "stop"
+      },
+      "chunk_count": 2,
+      "chunk_results": [
+        {
+          "answer": "не указано",
+          "timing": {
+            "seconds": 0.41801799996756017,
+            "description_chars": 4000,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1615,
+            "eval_count": 13,
+            "total_duration_ns": 416148900,
+            "load_duration_ns": 24446700,
+            "prompt_eval_duration_ns": 29064000,
+            "eval_duration_ns": 350240600,
+            "done_reason": "stop"
+          }
+        },
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.42820819991175085,
+            "description_chars": 414,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 469,
+            "eval_count": 12,
+            "total_duration_ns": 426362000,
+            "load_duration_ns": 22022200,
+            "prompt_eval_duration_ns": 33602500,
+            "eval_duration_ns": 366355400,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.8466212999774143,
+      "changed": true
+    },
+    {
+      "vacancy_id": 106631661,
+      "name": "Go+PHP developer в команду авиа",
+      "description_chars": 3701,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 1.1536584000568837,
+        "description_chars": 3701,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1522,
+        "eval_count": 12,
+        "total_duration_ns": 1137627500,
+        "load_duration_ns": 22191600,
+        "prompt_eval_duration_ns": 666405200,
+        "eval_duration_ns": 437449100,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.3588169999420643,
+            "description_chars": 3701,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1522,
+            "eval_count": 12,
+            "total_duration_ns": 357215000,
+            "load_duration_ns": 26399200,
+            "prompt_eval_duration_ns": 11555800,
+            "eval_duration_ns": 307855400,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.3590851000044495,
+      "changed": false
+    },
+    {
+      "vacancy_id": 107023738,
+      "name": "PHP Разработчик/Developer (Екатеринбург, офис)",
+      "description_chars": 3552,
+      "full_format": "офис",
+      "full_timing": {
+        "seconds": 0.9722247000318021,
+        "description_chars": 3552,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1279,
+        "eval_count": 12,
+        "total_duration_ns": 951775400,
+        "load_duration_ns": 24050200,
+        "prompt_eval_duration_ns": 605872100,
+        "eval_duration_ns": 311674400,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "офис",
+          "timing": {
+            "seconds": 0.37908719992265105,
+            "description_chars": 3552,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1279,
+            "eval_count": 12,
+            "total_duration_ns": 353254800,
+            "load_duration_ns": 25807700,
+            "prompt_eval_duration_ns": 12798700,
+            "eval_duration_ns": 304539800,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "офис",
+      "chunked_seconds": 0.37930809997487813,
+      "changed": false
+    },
+    {
+      "vacancy_id": 107153196,
+      "name": "Ведущий backend-разработчик на PHP (продуктовая разработка)",
+      "description_chars": 3371,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 1.0366141999838874,
+        "description_chars": 3371,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1389,
+        "eval_count": 12,
+        "total_duration_ns": 1035072500,
+        "load_duration_ns": 25586300,
+        "prompt_eval_duration_ns": 632059200,
+        "eval_duration_ns": 368296500,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.36415679997298867,
+            "description_chars": 3371,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1389,
+            "eval_count": 12,
+            "total_duration_ns": 362300000,
+            "load_duration_ns": 25033800,
+            "prompt_eval_duration_ns": 10545700,
+            "eval_duration_ns": 317422400,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.3644306999631226,
+      "changed": false
+    },
+    {
+      "vacancy_id": 107243059,
+      "name": "PHP Developer (Symfony)",
+      "description_chars": 3305,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 1.020368600031361,
+        "description_chars": 3305,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1427,
+        "eval_count": 12,
+        "total_duration_ns": 1019021200,
+        "load_duration_ns": 23156300,
+        "prompt_eval_duration_ns": 624746000,
+        "eval_duration_ns": 362775800,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.35164919996168464,
+            "description_chars": 3305,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1427,
+            "eval_count": 12,
+            "total_duration_ns": 350171600,
+            "load_duration_ns": 23882000,
+            "prompt_eval_duration_ns": 10882100,
+            "eval_duration_ns": 305297400,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.3518729000352323,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106753055,
+      "name": "PHP-разработчик (middle)",
+      "description_chars": 3260,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 1.0038323000771925,
+        "description_chars": 3260,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1359,
+        "eval_count": 12,
+        "total_duration_ns": 1002036600,
+        "load_duration_ns": 23494300,
+        "prompt_eval_duration_ns": 624564500,
+        "eval_duration_ns": 344289000,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.3946730999741703,
+            "description_chars": 3260,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1359,
+            "eval_count": 12,
+            "total_duration_ns": 370089200,
+            "load_duration_ns": 23113400,
+            "prompt_eval_duration_ns": 11486500,
+            "eval_duration_ns": 325558100,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.3948946000309661,
+      "changed": false
+    },
+    {
+      "vacancy_id": 107034427,
+      "name": "Разработчик Full Stack (PHP, JS)",
+      "description_chars": 3198,
+      "full_format": "офис",
+      "full_timing": {
+        "seconds": 1.017851100070402,
+        "description_chars": 3198,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1302,
+        "eval_count": 12,
+        "total_duration_ns": 1004740300,
+        "load_duration_ns": 25560500,
+        "prompt_eval_duration_ns": 629434600,
+        "eval_duration_ns": 340566900,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "офис",
+          "timing": {
+            "seconds": 0.3747226999839768,
+            "description_chars": 3198,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1302,
+            "eval_count": 12,
+            "total_duration_ns": 372863000,
+            "load_duration_ns": 23797500,
+            "prompt_eval_duration_ns": 12067400,
+            "eval_duration_ns": 327152500,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "офис",
+      "chunked_seconds": 0.3750159000046551,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106492602,
+      "name": "Backend developer (PHP)",
+      "description_chars": 3101,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 0.9910934999352321,
+        "description_chars": 3101,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1333,
+        "eval_count": 12,
+        "total_duration_ns": 989365600,
+        "load_duration_ns": 24397200,
+        "prompt_eval_duration_ns": 624029000,
+        "eval_duration_ns": 330419600,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.3679124000482261,
+            "description_chars": 3101,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1333,
+            "eval_count": 12,
+            "total_duration_ns": 352531800,
+            "load_duration_ns": 24494000,
+            "prompt_eval_duration_ns": 9851700,
+            "eval_duration_ns": 307887600,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.36812719993758947,
+      "changed": false
+    },
+    {
+      "vacancy_id": 104648309,
+      "name": "Back-end разработчик PHP/MySQL",
+      "description_chars": 3044,
+      "full_format": "офис",
+      "full_timing": {
+        "seconds": 0.9775900999084115,
+        "description_chars": 3044,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1317,
+        "eval_count": 12,
+        "total_duration_ns": 957237100,
+        "load_duration_ns": 22182500,
+        "prompt_eval_duration_ns": 603866300,
+        "eval_duration_ns": 321106800,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "офис",
+          "timing": {
+            "seconds": 0.38317809998989105,
+            "description_chars": 3044,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1317,
+            "eval_count": 12,
+            "total_duration_ns": 364686600,
+            "load_duration_ns": 22782700,
+            "prompt_eval_duration_ns": 11538900,
+            "eval_duration_ns": 321648800,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "офис",
+      "chunked_seconds": 0.383415799937211,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106579691,
+      "name": "PHP Senior Developer Symfony + Yii2 (команда займов)",
+      "description_chars": 3031,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 0.9851827000966296,
+        "description_chars": 3031,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1289,
+        "eval_count": 12,
+        "total_duration_ns": 983350400,
+        "load_duration_ns": 28932800,
+        "prompt_eval_duration_ns": 633294100,
+        "eval_duration_ns": 311579100,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.35736599995289,
+            "description_chars": 3031,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1289,
+            "eval_count": 12,
+            "total_duration_ns": 355712000,
+            "load_duration_ns": 26417200,
+            "prompt_eval_duration_ns": 10798400,
+            "eval_duration_ns": 306869400,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.35759279993362725,
+      "changed": false
+    },
+    {
+      "vacancy_id": 107276814,
+      "name": "PHP-разработчик",
+      "description_chars": 3001,
+      "full_format": "офис",
+      "full_timing": {
+        "seconds": 0.9827841999940574,
+        "description_chars": 3001,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1314,
+        "eval_count": 12,
+        "total_duration_ns": 966284000,
+        "load_duration_ns": 24978600,
+        "prompt_eval_duration_ns": 621304000,
+        "eval_duration_ns": 310633600,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "офис",
+          "timing": {
+            "seconds": 0.37825499998871237,
+            "description_chars": 3001,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1314,
+            "eval_count": 12,
+            "total_duration_ns": 352333600,
+            "load_duration_ns": 24583700,
+            "prompt_eval_duration_ns": 10774200,
+            "eval_duration_ns": 307387900,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "офис",
+      "chunked_seconds": 0.3784684999845922,
+      "changed": false
+    },
+    {
+      "vacancy_id": 100100724,
+      "name": "Backend developer / PHP - разработчик (Middle/Senior)",
+      "description_chars": 2989,
+      "full_format": "офис",
+      "full_timing": {
+        "seconds": 1.0150582999922335,
+        "description_chars": 2989,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1310,
+        "eval_count": 12,
+        "total_duration_ns": 1002609900,
+        "load_duration_ns": 22402800,
+        "prompt_eval_duration_ns": 633248900,
+        "eval_duration_ns": 337930500,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "офис",
+          "timing": {
+            "seconds": 0.37519440008327365,
+            "description_chars": 2989,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1310,
+            "eval_count": 12,
+            "total_duration_ns": 355837700,
+            "load_duration_ns": 22916000,
+            "prompt_eval_duration_ns": 12466600,
+            "eval_duration_ns": 310960500,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "офис",
+      "chunked_seconds": 0.37546889996156096,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106128283,
+      "name": "Web-разработчик (backend, PHP) 1С-Битрикс",
+      "description_chars": 2946,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 0.9831032999791205,
+        "description_chars": 2946,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1354,
+        "eval_count": 12,
+        "total_duration_ns": 981671700,
+        "load_duration_ns": 22701200,
+        "prompt_eval_duration_ns": 612312200,
+        "eval_duration_ns": 335840300,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.3491801000200212,
+            "description_chars": 2946,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1354,
+            "eval_count": 12,
+            "total_duration_ns": 347670900,
+            "load_duration_ns": 22047500,
+            "prompt_eval_duration_ns": 10647200,
+            "eval_duration_ns": 305738600,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.3493953999131918,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106664557,
+      "name": "Старший разработчик PHP (Bitrix)",
+      "description_chars": 2923,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 0.9521481998963282,
+        "description_chars": 2923,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1264,
+        "eval_count": 12,
+        "total_duration_ns": 950686400,
+        "load_duration_ns": 23905100,
+        "prompt_eval_duration_ns": 359513100,
+        "eval_duration_ns": 557168000,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.3617683999473229,
+            "description_chars": 2923,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1264,
+            "eval_count": 12,
+            "total_duration_ns": 360269200,
+            "load_duration_ns": 23431000,
+            "prompt_eval_duration_ns": 10454000,
+            "eval_duration_ns": 317274800,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.36198929999955,
+      "changed": false
+    },
+    {
+      "vacancy_id": 107155071,
+      "name": "Веб-программист PHP (middle)",
+      "description_chars": 2870,
+      "full_format": "удалённо",
+      "full_timing": {
+        "seconds": 0.9754797000205144,
+        "description_chars": 2870,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1235,
+        "eval_count": 14,
+        "total_duration_ns": 952810700,
+        "load_duration_ns": 22204200,
+        "prompt_eval_duration_ns": 342243600,
+        "eval_duration_ns": 579671400,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "удалённо",
+          "timing": {
+            "seconds": 0.4001548000378534,
+            "description_chars": 2870,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1235,
+            "eval_count": 14,
+            "total_duration_ns": 398444800,
+            "load_duration_ns": 24540000,
+            "prompt_eval_duration_ns": 10065400,
+            "eval_duration_ns": 354717800,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "удалённо",
+      "chunked_seconds": 0.400388199952431,
+      "changed": false
+    },
+    {
+      "vacancy_id": 105783487,
+      "name": "Стажер-программист PHP",
+      "description_chars": 2794,
+      "full_format": "офис",
+      "full_timing": {
+        "seconds": 0.9273244999349117,
+        "description_chars": 2794,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1227,
+        "eval_count": 12,
+        "total_duration_ns": 925212300,
+        "load_duration_ns": 26490000,
+        "prompt_eval_duration_ns": 358870500,
+        "eval_duration_ns": 530168600,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "офис",
+          "timing": {
+            "seconds": 0.3734628000529483,
+            "description_chars": 2794,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1227,
+            "eval_count": 12,
+            "total_duration_ns": 371369200,
+            "load_duration_ns": 26237500,
+            "prompt_eval_duration_ns": 9978300,
+            "eval_duration_ns": 323665600,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "офис",
+      "chunked_seconds": 0.3738407000200823,
+      "changed": false
+    },
+    {
+      "vacancy_id": 105819588,
+      "name": "PHP разработчик (Junior backend developer)",
+      "description_chars": 2765,
+      "full_format": "гибрид",
+      "full_timing": {
+        "seconds": 0.9117638999596238,
+        "description_chars": 2765,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1208,
+        "eval_count": 12,
+        "total_duration_ns": 909856200,
+        "load_duration_ns": 26837800,
+        "prompt_eval_duration_ns": 352682400,
+        "eval_duration_ns": 521859000,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "гибрид",
+          "timing": {
+            "seconds": 0.34979470004327595,
+            "description_chars": 2765,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1208,
+            "eval_count": 12,
+            "total_duration_ns": 348008600,
+            "load_duration_ns": 22785000,
+            "prompt_eval_duration_ns": 12034500,
+            "eval_duration_ns": 305043100,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "гибрид",
+      "chunked_seconds": 0.35000790003687143,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106520183,
+      "name": "PHP-разработчик",
+      "description_chars": 2748,
+      "full_format": "не указано",
+      "full_timing": {
+        "seconds": 0.9282925999723375,
+        "description_chars": 2748,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1229,
+        "eval_count": 13,
+        "total_duration_ns": 926732500,
+        "load_duration_ns": 24500300,
+        "prompt_eval_duration_ns": 344825000,
+        "eval_duration_ns": 548125800,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "не указано",
+          "timing": {
+            "seconds": 0.42957909998949617,
+            "description_chars": 2748,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1229,
+            "eval_count": 13,
+            "total_duration_ns": 428054300,
+            "load_duration_ns": 28540200,
+            "prompt_eval_duration_ns": 10619900,
+            "eval_duration_ns": 379055700,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "не указано",
+      "chunked_seconds": 0.42978940007742494,
+      "changed": false
+    },
+    {
+      "vacancy_id": 106853729,
+      "name": "PHP-разработчик (направление аналитики)",
+      "description_chars": 2736,
+      "full_format": "не указано",
+      "full_timing": {
+        "seconds": 0.9624877000460401,
+        "description_chars": 2736,
+        "model": "qwen2.5-coder:7b",
+        "prompt_eval_count": 1221,
+        "eval_count": 13,
+        "total_duration_ns": 960592800,
+        "load_duration_ns": 24803000,
+        "prompt_eval_duration_ns": 374371400,
+        "eval_duration_ns": 552964900,
+        "done_reason": "stop"
+      },
+      "chunk_count": 1,
+      "chunk_results": [
+        {
+          "answer": "не указано",
+          "timing": {
+            "seconds": 0.3899719000328332,
+            "description_chars": 2736,
+            "model": "qwen2.5-coder:7b",
+            "prompt_eval_count": 1221,
+            "eval_count": 13,
+            "total_duration_ns": 368495000,
+            "load_duration_ns": 22974800,
+            "prompt_eval_duration_ns": 9020300,
+            "eval_duration_ns": 327160200,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "chunked_format": "не указано",
+      "chunked_seconds": 0.39030169998295605,
+      "changed": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Physical RAM bytes: 16869351424
+Intel(R) UHD Graphics
+NVIDIA GeForce RTX 4060 Laptop GPU
+Docker CPUs: 16; memory bytes: 8175042560
+ollama version is 0.6.5
+NAME                ID              SIZE      PROCESSOR    UNTIL               
+qwen2.5-coder:7b    dae161e27b0e    7.0 GB    100% GPU     29 minutes from now    
+confluent-kafka 2.12.2 pyiceberg 0.10.0

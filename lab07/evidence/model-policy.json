@@ -1,0 +1,21 @@
+{
+  "chunked": false,
+  "model": "qwen2.5-coder:7b",
+  "sample_size": 20,
+  "changed_answers": 1,
+  "time_factor": 1.0904430991936886,
+  "context_tokens": 16384,
+  "max_benchmark_prompt_tokens": 2498,
+  "smoke_prompt_tokens": 2540,
+  "max_description_chars": 6402,
+  "reason": "All complete texts fit the configured context. Chunking changed one answer and increased measured work-format time; answer changes alone do not prove an improvement.",
+  "inspected_disagreement": {
+    "vacancy_id": 81566025,
+    "whole_answer": "не указано",
+    "chunk_answer": "гибрид",
+    "actual_excerpt": "работа в классном офисе в центре Москвы",
+    "other_excerpt": "возможность гибкого графика, чтобы совмещать работу с учёбой",
+    "interpretation": "Flexible working hours do not establish hybrid work. The chunked hybrid classification is unsupported; the whole-text answer is also incomplete. No model accuracy is claimed."
+  },
+  "model_source_sha256": "94d8a6a76c75105a1d926b7efb9fb17f88d52c6434030f47f4a81c06d97d1d54"
+}

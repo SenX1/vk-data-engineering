@@ -1,0 +1,19 @@
+{
+  "source_table": "silver.php_vacancies",
+  "catalog": "/hw6/catalog/lakehouse.db",
+  "silver_snapshot_before": 3551614059424819177,
+  "silver_snapshot_after": 8972614993838320617,
+  "description_restored_from": "bronze.vacancies",
+  "existing_silver_fields_preserved": true,
+  "existing_silver_fields_sha256": "10d0192130d88247aeeba824e2938843d4db58d7c22b6cbe3330d4e0cb67e837",
+  "silver_rows": 5381,
+  "unique_description_rows": 3984,
+  "exact_duplicate_descriptions_removed": 1397,
+  "ordering": "published_date DESC, vacancy_id DESC",
+  "deduplication": "Exact original description, keep first after sorting",
+  "selected_count": 150,
+  "newest_publication": "2024-09-14",
+  "oldest_selected_publication": "2024-09-13",
+  "source_file_sha256": "75666817952fe8002d88a1a159e9bc2bb27d42a86c9c4ad759aa15fc64a0d006",
+  "partition_spec": "[\n  1000: publication_month: month(7)\n]"
+}

@@ -1,0 +1,2716 @@
+{
+  "table": "streaming.answers",
+  "rows": 150,
+  "unique_vacancy_ids": 150,
+  "duplicates_skipped_this_run": 0,
+  "columns": [
+    "vacancy_id",
+    "grade",
+    "work_format",
+    "model",
+    "answered_at"
+  ],
+  "snapshot_id": 3451510431102551302,
+  "snapshots": [
+    {
+      "committed_at": "2026-12-12 11:17:43.709000",
+      "snapshot_id": 5692337136704224626,
+      "parent_id": null,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5692337136704224626-0-4d02be30-7154-423c-b87c-24f9cedfde20.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2220"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "1"
+        ],
+        [
+          "total-data-files",
+          "1"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "1"
+        ],
+        [
+          "total-files-size",
+          "2220"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:17:47.269000",
+      "snapshot_id": 5201590314439830922,
+      "parent_id": 5692337136704224626,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5201590314439830922-0-c1fec59a-4a60-432b-97b0-097f9fc2c828.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2300"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "4"
+        ],
+        [
+          "total-data-files",
+          "2"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "5"
+        ],
+        [
+          "total-files-size",
+          "4520"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:17:50.470000",
+      "snapshot_id": 827927937056896255,
+      "parent_id": 5201590314439830922,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-827927937056896255-0-dcd53ce4-eb38-4b2e-a355-f09f3251e450.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2251"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "3"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "7"
+        ],
+        [
+          "total-files-size",
+          "6771"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:17:53.724000",
+      "snapshot_id": 1123768478125633429,
+      "parent_id": 827927937056896255,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1123768478125633429-0-f5da9c4b-2c02-43da-b979-88e2ca736dd2.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2295"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "4"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "10"
+        ],
+        [
+          "total-files-size",
+          "9066"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:17:57.011000",
+      "snapshot_id": 6417440580770499575,
+      "parent_id": 1123768478125633429,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6417440580770499575-0-9e53c7b8-c9fa-471c-a074-16e65c7e2198.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2217"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "5"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "12"
+        ],
+        [
+          "total-files-size",
+          "11283"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:00.230000",
+      "snapshot_id": 2858112882447368077,
+      "parent_id": 6417440580770499575,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-2858112882447368077-0-c64c7e8e-39ed-4aef-89c8-d1cbdb04df06.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2295"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "6"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "15"
+        ],
+        [
+          "total-files-size",
+          "13578"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:03.431000",
+      "snapshot_id": 6334451803535589261,
+      "parent_id": 2858112882447368077,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6334451803535589261-0-8d42c660-b7d8-4979-ad36-f5dfbec70dd1.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "7"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "17"
+        ],
+        [
+          "total-files-size",
+          "15828"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:06.869000",
+      "snapshot_id": 8173199140525220855,
+      "parent_id": 6334451803535589261,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8173199140525220855-0-e3831175-d6d7-415f-806e-00e418b00d59.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2278"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "8"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "20"
+        ],
+        [
+          "total-files-size",
+          "18106"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:08.646000",
+      "snapshot_id": 3378381475232457338,
+      "parent_id": 8173199140525220855,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-3378381475232457338-0-394f1bdf-e1ea-4cbe-82e9-4acc093ee87a.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2260"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "9"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "23"
+        ],
+        [
+          "total-files-size",
+          "20366"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:11.871000",
+      "snapshot_id": 4375145648651889956,
+      "parent_id": 3378381475232457338,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-4375145648651889956-0-a4c33eab-b146-49a5-9186-197d3a1bf1db.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2242"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "10"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "25"
+        ],
+        [
+          "total-files-size",
+          "22608"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:14.892000",
+      "snapshot_id": 733754866676386284,
+      "parent_id": 4375145648651889956,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-733754866676386284-0-a9c2b1b3-cd34-47bc-bd4d-0bd75e01f3da.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2267"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "11"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "28"
+        ],
+        [
+          "total-files-size",
+          "24875"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:18.214000",
+      "snapshot_id": 1980516527415276747,
+      "parent_id": 733754866676386284,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1980516527415276747-0-534d8150-b699-4065-ba59-79f913091c26.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2203"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "12"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "30"
+        ],
+        [
+          "total-files-size",
+          "27078"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:21.354000",
+      "snapshot_id": 7600005782751261614,
+      "parent_id": 1980516527415276747,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-7600005782751261614-0-52117039-394f-44f2-819d-1b0a48dc999f.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2280"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "13"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "33"
+        ],
+        [
+          "total-files-size",
+          "29358"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:24.698000",
+      "snapshot_id": 5121416818262697829,
+      "parent_id": 7600005782751261614,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5121416818262697829-0-e3a3f1c0-6a03-4a4f-99ff-4bfe819ed61a.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2213"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "14"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "35"
+        ],
+        [
+          "total-files-size",
+          "31571"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:28.164000",
+      "snapshot_id": 8656232277167642511,
+      "parent_id": 5121416818262697829,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8656232277167642511-0-c7cc5554-c499-486b-af43-a984be9b502e.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2268"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "15"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "38"
+        ],
+        [
+          "total-files-size",
+          "33839"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:31.310000",
+      "snapshot_id": 2789905696000065868,
+      "parent_id": 8656232277167642511,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-2789905696000065868-0-f284ec80-8d3b-4612-b35f-51c7f87e3a09.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2261"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "16"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "41"
+        ],
+        [
+          "total-files-size",
+          "36100"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:34.403000",
+      "snapshot_id": 6242822467327686246,
+      "parent_id": 2789905696000065868,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6242822467327686246-0-db52b93d-159c-45cc-b452-b8301736609d.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2223"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "17"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "43"
+        ],
+        [
+          "total-files-size",
+          "38323"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:35.977000",
+      "snapshot_id": 1568166893281015894,
+      "parent_id": 6242822467327686246,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1568166893281015894-0-f1c22a3f-9f95-49ea-b15d-76ca75911e04.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2248"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "18"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "46"
+        ],
+        [
+          "total-files-size",
+          "40571"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:39.229000",
+      "snapshot_id": 3609843748968343293,
+      "parent_id": 1568166893281015894,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-3609843748968343293-0-2186d117-7b69-442d-9877-f16ea8568b52.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2241"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "19"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "48"
+        ],
+        [
+          "total-files-size",
+          "42812"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:42.338000",
+      "snapshot_id": 18910124160786830,
+      "parent_id": 3609843748968343293,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-18910124160786830-0-ba24d57c-4f99-4b14-b0bf-24ecf6631b4d.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2252"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "20"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "50"
+        ],
+        [
+          "total-files-size",
+          "45064"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:45.691000",
+      "snapshot_id": 4404993123753782679,
+      "parent_id": 18910124160786830,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-4404993123753782679-0-75f47aa5-f7a8-4d71-8b6a-d3fc21cd3d50.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2260"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "21"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "53"
+        ],
+        [
+          "total-files-size",
+          "47324"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:48.990000",
+      "snapshot_id": 4807360581414332733,
+      "parent_id": 4404993123753782679,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-4807360581414332733-0-e15ced95-9898-48f5-920d-4e3c8905314a.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "22"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "55"
+        ],
+        [
+          "total-files-size",
+          "49574"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:52.270000",
+      "snapshot_id": 8436149574083162811,
+      "parent_id": 4807360581414332733,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8436149574083162811-0-fd4c6bd3-5f08-44e4-a8d5-4c47607d2a1b.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2224"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "23"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "57"
+        ],
+        [
+          "total-files-size",
+          "51798"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:55.538000",
+      "snapshot_id": 6432759995382757218,
+      "parent_id": 8436149574083162811,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6432759995382757218-0-795e25f9-6142-4179-bcdf-8fd4043b15a4.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2273"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "24"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "60"
+        ],
+        [
+          "total-files-size",
+          "54071"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:18:58.622000",
+      "snapshot_id": 2486574259963851044,
+      "parent_id": 6432759995382757218,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-2486574259963851044-0-32cc30ba-945e-4770-89d1-0b5075da42c9.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2272"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "25"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "62"
+        ],
+        [
+          "total-files-size",
+          "56343"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:19:01.770000",
+      "snapshot_id": 5943558117072603964,
+      "parent_id": 2486574259963851044,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5943558117072603964-0-8282c131-015a-4d0d-b6e0-9ae779eddc34.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2213"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "26"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "64"
+        ],
+        [
+          "total-files-size",
+          "58556"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:19:03.755000",
+      "snapshot_id": 9124013580408804201,
+      "parent_id": 5943558117072603964,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-9124013580408804201-0-c58c9675-a835-478d-9649-0d0f730b9d3a.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2268"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "4"
+        ],
+        [
+          "total-data-files",
+          "27"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "68"
+        ],
+        [
+          "total-files-size",
+          "60824"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:19:07.333000",
+      "snapshot_id": 4201202348887187134,
+      "parent_id": 9124013580408804201,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-4201202348887187134-0-729a8126-9f9f-400c-bff3-ec12be0bb549.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2258"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "28"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "70"
+        ],
+        [
+          "total-files-size",
+          "63082"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:19:10.761000",
+      "snapshot_id": 6215982221335096417,
+      "parent_id": 4201202348887187134,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6215982221335096417-0-b48ce1af-8778-4680-b94e-b639310d4727.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2271"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "29"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "73"
+        ],
+        [
+          "total-files-size",
+          "65353"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:19:13.745000",
+      "snapshot_id": 7972076616714426989,
+      "parent_id": 6215982221335096417,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-7972076616714426989-0-2259b96b-3151-4372-a930-8e937190c5e0.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "30"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "75"
+        ],
+        [
+          "total-files-size",
+          "67603"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:19:16.807000",
+      "snapshot_id": 312585569181741040,
+      "parent_id": 7972076616714426989,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-312585569181741040-0-c18b21c8-f4b6-48fd-a1b3-67c93b19e3f6.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2262"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "31"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "77"
+        ],
+        [
+          "total-files-size",
+          "69865"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:20.141000",
+      "snapshot_id": 8881072336365909125,
+      "parent_id": 312585569181741040,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8881072336365909125-0-9efe76a2-48cb-4f81-9ea5-c70c5495aa30.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2165"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "1"
+        ],
+        [
+          "total-data-files",
+          "32"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "78"
+        ],
+        [
+          "total-files-size",
+          "72030"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:23.625000",
+      "snapshot_id": 5031792208011082481,
+      "parent_id": 8881072336365909125,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5031792208011082481-0-5e8223a7-4495-4629-9df0-17f8f6f1bc9c.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2238"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "33"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "80"
+        ],
+        [
+          "total-files-size",
+          "74268"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:25.291000",
+      "snapshot_id": 433592377743105378,
+      "parent_id": 5031792208011082481,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-433592377743105378-0-522038fb-0c35-42cb-9969-b7a15e757c23.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2276"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "34"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "83"
+        ],
+        [
+          "total-files-size",
+          "76544"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:28.407000",
+      "snapshot_id": 6779623599886574085,
+      "parent_id": 433592377743105378,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6779623599886574085-0-197765ba-bb41-4b14-b77e-f4717fe7c360.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2248"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "35"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "85"
+        ],
+        [
+          "total-files-size",
+          "78792"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:31.574000",
+      "snapshot_id": 8217348438927370235,
+      "parent_id": 6779623599886574085,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8217348438927370235-0-d67dbe99-1298-4cc4-9d2b-d5112cee4bb6.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2258"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "36"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "87"
+        ],
+        [
+          "total-files-size",
+          "81050"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:34.676000",
+      "snapshot_id": 8750695066001062412,
+      "parent_id": 8217348438927370235,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8750695066001062412-0-487854dd-88dc-4481-b94c-2ec23af52e63.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2306"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "37"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "90"
+        ],
+        [
+          "total-files-size",
+          "83356"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:38.002000",
+      "snapshot_id": 1679239349715380897,
+      "parent_id": 8750695066001062412,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1679239349715380897-0-bdbb4524-d80d-449a-b609-63e57492a095.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2248"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "38"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "92"
+        ],
+        [
+          "total-files-size",
+          "85604"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:41.252000",
+      "snapshot_id": 1467118000797673780,
+      "parent_id": 1679239349715380897,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1467118000797673780-0-5caaa3cb-e1b9-4209-a14e-b7a07e74a512.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2282"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "39"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "95"
+        ],
+        [
+          "total-files-size",
+          "87886"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:44.346000",
+      "snapshot_id": 3450883102137796078,
+      "parent_id": 1467118000797673780,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-3450883102137796078-0-b208c3cc-0b7f-4a57-bd23-bbbf1066360b.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2251"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "40"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "97"
+        ],
+        [
+          "total-files-size",
+          "90137"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:47.638000",
+      "snapshot_id": 1241917408823892737,
+      "parent_id": 3450883102137796078,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1241917408823892737-0-2b402b6a-8489-4569-a72b-9f1fe933b03e.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2243"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "41"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "100"
+        ],
+        [
+          "total-files-size",
+          "92380"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:50.857000",
+      "snapshot_id": 8810680626118819892,
+      "parent_id": 1241917408823892737,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8810680626118819892-0-cfd69e9d-ae19-4a36-b7b9-1280d8ee4567.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2241"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "42"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "102"
+        ],
+        [
+          "total-files-size",
+          "94621"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:52.330000",
+      "snapshot_id": 4922816132837414087,
+      "parent_id": 8810680626118819892,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-4922816132837414087-0-f1cdb524-266e-465c-961f-6a06cedde057.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2212"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "43"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "105"
+        ],
+        [
+          "total-files-size",
+          "96833"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:55.761000",
+      "snapshot_id": 9150220236238593653,
+      "parent_id": 4922816132837414087,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-9150220236238593653-0-a1b52366-1b9d-4247-af70-2e4cdab3af84.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "44"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "107"
+        ],
+        [
+          "total-files-size",
+          "99083"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:21:59.210000",
+      "snapshot_id": 8143754933163261261,
+      "parent_id": 9150220236238593653,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8143754933163261261-0-15b6f69b-9ef3-47a3-bf9c-aa8ddae77d3b.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2278"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "4"
+        ],
+        [
+          "total-data-files",
+          "45"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "111"
+        ],
+        [
+          "total-files-size",
+          "101361"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:02.609000",
+      "snapshot_id": 270199009757559105,
+      "parent_id": 8143754933163261261,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-270199009757559105-0-9d794e5f-e38e-424e-9ae8-c330abcae354.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2227"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "46"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "113"
+        ],
+        [
+          "total-files-size",
+          "103588"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:05.975000",
+      "snapshot_id": 2039739821370412929,
+      "parent_id": 270199009757559105,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-2039739821370412929-0-3ff95658-59ee-4340-aaf3-d5915fa1e72e.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2269"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "47"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "116"
+        ],
+        [
+          "total-files-size",
+          "105857"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:09.232000",
+      "snapshot_id": 9153993794755240594,
+      "parent_id": 2039739821370412929,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-9153993794755240594-0-f53f2672-7fe3-4b37-94e9-d9821819bea4.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "48"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "118"
+        ],
+        [
+          "total-files-size",
+          "108107"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:12.375000",
+      "snapshot_id": 2073344823846144244,
+      "parent_id": 9153993794755240594,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-2073344823846144244-0-810a9ee6-3b70-4ebe-8453-a337b3f5963c.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2270"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "49"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "121"
+        ],
+        [
+          "total-files-size",
+          "110377"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:15.805000",
+      "snapshot_id": 3117545152059659778,
+      "parent_id": 2073344823846144244,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-3117545152059659778-0-47774d44-e8d5-4105-a6c3-8208863a3219.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2269"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "50"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "124"
+        ],
+        [
+          "total-files-size",
+          "112646"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:18.933000",
+      "snapshot_id": 5162419154123827217,
+      "parent_id": 3117545152059659778,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5162419154123827217-0-02d3fcd2-4334-48ef-a088-e102dad315c8.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2213"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "51"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "126"
+        ],
+        [
+          "total-files-size",
+          "114859"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:21.127000",
+      "snapshot_id": 8283467782626354024,
+      "parent_id": 5162419154123827217,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8283467782626354024-0-71f0da49-0953-42d2-a92d-a27d28c7bb24.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2280"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "4"
+        ],
+        [
+          "total-data-files",
+          "52"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "130"
+        ],
+        [
+          "total-files-size",
+          "117139"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:24.191000",
+      "snapshot_id": 7769921706937115436,
+      "parent_id": 8283467782626354024,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-7769921706937115436-0-abbebc98-918f-486a-a5de-0cfc268682de.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2258"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "53"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "132"
+        ],
+        [
+          "total-files-size",
+          "119397"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:27.577000",
+      "snapshot_id": 6394904520372486823,
+      "parent_id": 7769921706937115436,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-6394904520372486823-0-56de980c-7ab1-49c8-81e0-d3b75a685cb0.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2238"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "54"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "134"
+        ],
+        [
+          "total-files-size",
+          "121635"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:30.955000",
+      "snapshot_id": 5159522004770996177,
+      "parent_id": 6394904520372486823,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5159522004770996177-0-d90584f3-74ef-4b05-a1c2-1c9f078e61fc.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2236"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "55"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "137"
+        ],
+        [
+          "total-files-size",
+          "123871"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:34.204000",
+      "snapshot_id": 8158382717495887584,
+      "parent_id": 5159522004770996177,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-8158382717495887584-0-497500b4-2e58-44b3-81ba-df8be9daf6cb.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2269"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "56"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "140"
+        ],
+        [
+          "total-files-size",
+          "126140"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:37.164000",
+      "snapshot_id": 873527472099063911,
+      "parent_id": 8158382717495887584,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-873527472099063911-0-82d820aa-1395-481d-be17-b2e7d0009932.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "57"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "142"
+        ],
+        [
+          "total-files-size",
+          "128390"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:40.551000",
+      "snapshot_id": 5220760756942670685,
+      "parent_id": 873527472099063911,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-5220760756942670685-0-eafe9ac8-4ff7-47d3-955d-ec5448b74bb0.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2269"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "58"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "145"
+        ],
+        [
+          "total-files-size",
+          "130659"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:43.658000",
+      "snapshot_id": 1541233402428635800,
+      "parent_id": 5220760756942670685,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-1541233402428635800-0-3b8d7434-cbc9-443e-ac4e-570c9191c561.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2267"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "3"
+        ],
+        [
+          "total-data-files",
+          "59"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "148"
+        ],
+        [
+          "total-files-size",
+          "132926"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-12 11:22:46.147000",
+      "snapshot_id": 3451510431102551302,
+      "parent_id": 1541233402428635800,
+      "operation": "append",
+      "manifest_list": "s3://vkedu-lab06/warehouse/streaming/answers/metadata/snap-3451510431102551302-0-ae935155-ef29-457e-aea8-fb1105e6c394.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "2250"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "2"
+        ],
+        [
+          "total-data-files",
+          "60"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "150"
+        ],
+        [
+          "total-files-size",
+          "135176"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    }
+  ]
+}

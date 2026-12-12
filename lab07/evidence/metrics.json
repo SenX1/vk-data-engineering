@@ -1,0 +1,14 @@
+{
+  "processed": 150,
+  "elapsed_wall_seconds": 305.522,
+  "pause_seconds": 122.417,
+  "active_wall_seconds": 183.105,
+  "vacancies_per_minute_active": 49.152,
+  "vacancies_per_minute_with_pause": 29.458,
+  "sum_inference_seconds": 153.749,
+  "max_decision_lag": 103,
+  "final_decision_lag": 0,
+  "final_sink_lag": 0,
+  "lag_samples": 87,
+  "lag_definition": "sum(log_end_offset - committed_next_offset) over topic partitions"
+}

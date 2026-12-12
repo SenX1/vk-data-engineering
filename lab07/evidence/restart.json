@@ -1,0 +1,110 @@
+{
+  "signal": "SIGKILL",
+  "committed_before_stop": 76,
+  "last_committed_input_offset": 75,
+  "stopped_epoch": 1797074355.4113855,
+  "restarted_epoch": 1797074477.8286412,
+  "pause_seconds": 122.417,
+  "before_stop": {
+    "at": "2026-12-12T11:19:14.822+00:00",
+    "groups": [
+      {
+        "group": "lab07-decision",
+        "topic": "vacancies",
+        "partitions": [
+          {
+            "partition": 0,
+            "current_offset": 77,
+            "log_end_offset": 150,
+            "lag": 73
+          }
+        ],
+        "lag": 73
+      },
+      {
+        "group": "lab07-sink",
+        "topic": "answers",
+        "partitions": [
+          {
+            "partition": 0,
+            "current_offset": 75,
+            "log_end_offset": 77,
+            "lag": 2
+          }
+        ],
+        "lag": 2
+      }
+    ]
+  },
+  "after_stop": {
+    "at": "2026-12-12T11:19:16.191+00:00",
+    "groups": [
+      {
+        "group": "lab07-decision",
+        "topic": "vacancies",
+        "partitions": [
+          {
+            "partition": 0,
+            "current_offset": 77,
+            "log_end_offset": 150,
+            "lag": 73
+          }
+        ],
+        "lag": 73
+      },
+      {
+        "group": "lab07-sink",
+        "topic": "answers",
+        "partitions": [
+          {
+            "partition": 0,
+            "current_offset": 75,
+            "log_end_offset": 77,
+            "lag": 2
+          }
+        ],
+        "lag": 2
+      }
+    ]
+  },
+  "before_restart": {
+    "at": "2026-12-12T11:21:17.423+00:00",
+    "groups": [
+      {
+        "group": "lab07-decision",
+        "topic": "vacancies",
+        "partitions": [
+          {
+            "partition": 0,
+            "current_offset": 77,
+            "log_end_offset": 150,
+            "lag": 73
+          }
+        ],
+        "lag": 73
+      },
+      {
+        "group": "lab07-sink",
+        "topic": "answers",
+        "partitions": [
+          {
+            "partition": 0,
+            "current_offset": 77,
+            "log_end_offset": 77,
+            "lag": 0
+          }
+        ],
+        "lag": 0
+      }
+    ]
+  },
+  "first_received_after_restart": {
+    "at": "2026-12-12T11:21:18.335+00:00",
+    "service": "decision",
+    "event": "received",
+    "vacancy_id": 100100724,
+    "partition": 0,
+    "offset": 77
+  },
+  "resume_matches_committed_offset": true
+}

@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-12T11:22:47.557+00:00",
+  "groups": [
+    {
+      "group": "lab07-decision",
+      "topic": "vacancies",
+      "partitions": [
+        {
+          "partition": 0,
+          "current_offset": 150,
+          "log_end_offset": 150,
+          "lag": 0
+        }
+      ],
+      "lag": 0
+    },
+    {
+      "group": "lab07-sink",
+      "topic": "answers",
+      "partitions": [
+        {
+          "partition": 0,
+          "current_offset": 150,
+          "log_end_offset": 150,
+          "lag": 0
+        }
+      ],
+      "lag": 0
+    }
+  ]
+}

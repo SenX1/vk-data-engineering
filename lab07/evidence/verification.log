@@ -1,0 +1,45 @@
+{
+  "source_count": 150,
+  "silver_rows": 5381,
+  "source_order_and_dedup_valid": true,
+  "silver_existing_fields_preserved": true,
+  "iceberg_rows": 150,
+  "unique_ids": 150,
+  "missing_ids": [],
+  "unexpected_ids": [],
+  "duplicate_ids": [],
+  "export_columns": [
+    "vacancy_id",
+    "grade",
+    "work_format",
+    "model",
+    "answered_at"
+  ],
+  "export_matches_iceberg": true,
+  "enum_values_valid": true,
+  "model_name_valid": true,
+  "grade_counts": {
+    "middle": 118,
+    "junior": 14,
+    "senior": 18
+  },
+  "format_counts": {
+    "гибрид": 54,
+    "не указано": 51,
+    "офис": 24,
+    "удалённо": 21
+  },
+  "answer_snapshot_id": 3451510431102551302,
+  "benchmark_selection_valid": true,
+  "benchmark_completed_before_stream": true,
+  "benchmark_changed_answers": 1,
+  "benchmark_time_factor": 1.0904430991936886,
+  "restart_resume_valid": true,
+  "restart_pause_seconds": 122.417,
+  "producer_delivered": 150,
+  "committed_records": 150,
+  "resumed_input_offset": 77,
+  "final_decision_lag": 0,
+  "final_sink_lag": 0,
+  "all_passed": true
+}
